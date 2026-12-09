@@ -52,8 +52,10 @@ class MagnetScraper:
         self.session = requests.Session()
         self.session.headers.update(self._random_headers())
 
-    def _make_request(self, url: str, headers: dict = None, max_retries: int = 5):
-        """Make a GET request with retry logic and exponential backoff."""
+    def _make_request(self, url: str, headers: dict = None, max_retries: int = 6):
+        """GET with retries and a long, jittered backoff (3s, 6s, 12s ... capped
+        at 60s).  After a connection error or 403/429/5xx the session is
+        replaced so the next attempt uses a fresh connection and User-Agent."""
         request_headers = self._random_headers()
         if headers:
             request_headers.update(headers)
@@ -68,9 +70,18 @@ class MagnetScraper:
             except requests.exceptions.RequestException as e:
                 if attempt == max_retries - 1:
                     raise e
-                wait_time = (2 ** attempt) + random.uniform(0, 1)
+                wait_time = min(60, 3 * (2 ** attempt)) + random.uniform(0, 2)
+                resp = getattr(e, "response", None)
+                retry_after = resp.headers.get("Retry-After") if resp is not None else None
+                if retry_after and retry_after.isdigit():
+                    wait_time = max(wait_time, min(int(retry_after), 120))
                 print(f"Request failed, retrying in {wait_time:.1f}s... ({e})")
                 time.sleep(wait_time)
+                self.session = requests.Session()
+                self.session.headers.update(self._random_headers())
+                request_headers = self._random_headers()
+                if headers:
+                    request_headers.update(headers)
 
     # ------------------------------------------------------------------
     # Week URL helpers
@@ -84,13 +95,14 @@ class MagnetScraper:
         increments to cover the full range.
         """
         urls = [self.BASE_URL]  # current week (no param needed)
-        if future_days > 7:
-            start = datetime.now().date()
-            current = start + timedelta(days=7)
-            end = start + timedelta(days=future_days)
-            while current <= end:
-                urls.append(f"{self.BASE_URL}?date={current.isoformat()}")
-                current += timedelta(days=7)
+        # Always include next week too: the dev-mode window is short, and a
+        # failed first page should not leave the issue empty.
+        start = datetime.now().date()
+        current = start + timedelta(days=7)
+        end = start + timedelta(days=max(future_days, 7))
+        while current <= end:
+            urls.append(f"{self.BASE_URL}?date={current.isoformat()}")
+            current += timedelta(days=7)
         return urls
 
     # ------------------------------------------------------------------
