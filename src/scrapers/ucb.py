@@ -59,7 +59,7 @@ class UcbScraper:
             return None, False
 
         # The site now appends a zone abbreviation ("... @ 7:00 PM EST").
-        date_text = re.sub(r"\s+[A-Z]{2,4}$", "", date_text.strip())
+        date_text = re.sub(r"(?<=[AP]M)\s+[A-Z]{2,5}$", "", date_text.strip())
 
         if "@" in date_text:
             try:

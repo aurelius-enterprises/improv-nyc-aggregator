@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 from datetime import datetime
 
-_INVISIBLE = re.compile(r"[﻿​‌‍⁠]")
+_INVISIBLE = re.compile("[\ufeff\u200b\u200c\u200d\u2060]")
 
 
 def normalize_text(value):
@@ -17,12 +17,18 @@ def normalize_text(value):
     return " ".join(_INVISIBLE.sub("", value).split())
 
 
-def infer_year(month: int, now: datetime | None = None) -> int:
-    """Pick the year for a month/day that was published without one.
+def infer_year(month: int, now: datetime | None = None, day: int = 1) -> int:
+    """Pick the year for a month/day published without one.
 
-    Calendars only show upcoming events, so a month that is more than one
-    month *behind* the current month (e.g. January seen in December) belongs
-    to next year.  A month one behind (early-month look-back) stays this year.
+    Chooses from {y-1, y, y+1} the year that puts the date nearest to today.
     """
     now = now or datetime.now()
-    return now.year + 1 if month < now.month - 1 else now.year
+    best, best_gap = now.year, None
+    for year in (now.year - 1, now.year, now.year + 1):
+        try:
+            gap = abs((datetime(year, month, day) - now).days)
+        except ValueError:
+            continue
+        if best_gap is None or gap < best_gap:
+            best, best_gap = year, gap
+    return best

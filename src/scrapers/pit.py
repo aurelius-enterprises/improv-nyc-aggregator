@@ -84,7 +84,7 @@ class PitScraper:
         """Build a date from 'Jan' + '3', inferring the year (Dec -> Jan rolls over)."""
         try:
             month = datetime.strptime(month_text, "%b").month
-            year = infer_year(month, now)
+            year = infer_year(month, now, int(day_text))
             return datetime.strptime(f"{month_text} {day_text} {year}", "%b %d %Y")
         except Exception:
             return None
@@ -114,6 +114,8 @@ class PitScraper:
         """
         events = []
         month_params = self._get_month_params_for_range(future_days)
+        today = datetime.combine(datetime.now().date(), datetime.min.time())
+        end_date = today + timedelta(days=future_days)
         consecutive_failures = 0
         MAX_CONSECUTIVE_FAILURES = 5
         aborted = False
@@ -135,6 +137,9 @@ class PitScraper:
                     event_date = self._parse_day_date(
                         month_span.get_text(strip=True), day_span.get_text(strip=True)
                     )
+
+                    if event_date is None or not (today <= event_date <= end_date):
+                        continue
 
                     for item in day.select("ul.events > li.event"):
                         title_elem = item.select_one(".event__title")

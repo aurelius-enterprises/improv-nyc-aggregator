@@ -46,7 +46,18 @@ def test_pit_december_seen_in_december_stays_this_year():
 def test_infer_year_small_lookback_stays_this_year():
     assert infer_year(1, datetime(2027, 2, 1)) == 2027
     assert infer_year(11, datetime(2026, 12, 1)) == 2026
-    assert infer_year(10, datetime(2026, 12, 1)) == 2027
+    assert infer_year(10, datetime(2026, 12, 1)) == 2026  # past, filtered by caller
+
+
+def test_infer_year_nearest_to_today():
+    assert infer_year(1, datetime(2026, 12, 20), 3) == 2027
+    assert infer_year(12, datetime(2027, 1, 5), 30) == 2026
+    assert infer_year(6, datetime(2026, 6, 10), 15) == 2026
+
+
+def test_pit_december_seen_in_january_is_last_year():
+    d = PitScraper._parse_day_date("Dec", "30", now=datetime(2027, 1, 5))
+    assert d == datetime(2026, 12, 30)
 
 
 def test_pit_bad_date_returns_none():
@@ -56,12 +67,12 @@ def test_pit_bad_date_returns_none():
 # --- normaliser ------------------------------------------------------------
 
 def test_normalize_text_strips_invisible_and_collapses():
-    assert normalize_text("T﻿he  BCC​ Pig⁠  Pen ") == "The BCC Pig Pen"
+    assert normalize_text("T\ufeffhe  BCC\u200b Pig\u2060  Pen ") == "The BCC Pig Pen"
     assert normalize_text(None) is None
 
 
 def test_event_cleans_title_and_venue():
-    e = Event(title="A‍B  show", venue="BCC T﻿he BCC Pig Pen", start_time=None,
+    e = Event(title="A\u200dB  show", venue="BCC T\ufeffhe BCC Pig Pen", start_time=None,
               description="", url="", source="bcc")
     assert e.title == "AB show"
     assert e.venue == "BCC The BCC Pig Pen"
@@ -71,6 +82,8 @@ def test_event_cleans_title_and_venue():
 
 def test_ucb_parses_time_with_zone_suffix():
     s = ucb_mod.UcbScraper.__new__(ucb_mod.UcbScraper)
+    dt0, known0 = s._parse_card_datetime("Wednesday, December 9, 2026 @ 7:00 PM")
+    assert known0 and dt0.hour == 19
     dt, known = s._parse_card_datetime("Wednesday, December 9, 2026 @ 7:00 PM EST")
     assert known and dt == datetime(2026, 12, 9, 19, 0)
 

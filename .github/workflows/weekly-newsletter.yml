@@ -28,6 +28,7 @@ on:
 jobs:
   send-newsletter:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     permissions:
       contents: write   # archive issues and Instagram images are committed back to the branch
 

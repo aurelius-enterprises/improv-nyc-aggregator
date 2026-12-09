@@ -70,11 +70,14 @@ class MagnetScraper:
             except requests.exceptions.RequestException as e:
                 if attempt == max_retries - 1:
                     raise e
+                status = getattr(getattr(e, "response", None), "status_code", None)
+                if status is not None and status < 500 and status not in (403, 429):
+                    raise e  # other 4xx (404 etc.) will not heal on retry
                 wait_time = min(60, 3 * (2 ** attempt)) + random.uniform(0, 2)
                 resp = getattr(e, "response", None)
                 retry_after = resp.headers.get("Retry-After") if resp is not None else None
                 if retry_after and retry_after.isdigit():
-                    wait_time = max(wait_time, min(int(retry_after), 120))
+                    wait_time = max(wait_time, min(int(retry_after), 30))
                 print(f"Request failed, retrying in {wait_time:.1f}s... ({e})")
                 time.sleep(wait_time)
                 self.session = requests.Session()
@@ -163,7 +166,7 @@ class MagnetScraper:
         """Fetch the full description from an individual show page."""
         try:
             headers = {"Referer": self.BASE_URL}
-            response = self._make_request(url, headers=headers)
+            response = self._make_request(url, headers=headers, max_retries=2)
             soup = BeautifulSoup(response.text, "html.parser")
 
             # Primary: schema.org description
@@ -219,6 +222,8 @@ class MagnetScraper:
         today = datetime.now().date()
         end_date = today + timedelta(days=future_days)
         week_urls = self._get_week_urls(future_days)
+        desc_failures = 0
+        desc_aborted = False
 
         # Grab ensemble info from the richer day-view for today's shows
         today_ensembles = self._fetch_today_ensembles()
@@ -296,8 +301,18 @@ class MagnetScraper:
                         if cached and cached["description"]:
                             description = cached["description"]
                             print(f"  ✓ Cached: {display_title}")
+                        elif desc_aborted:
+                            description = ""
                         else:
                             description = self.fetch_event_description(event_url)
+                            if description:
+                                desc_failures = 0
+                            else:
+                                desc_failures += 1
+                                if desc_failures >= 3:
+                                    print("  🛑 3 consecutive description failures; "
+                                          "skipping remaining description fetches.")
+                                    desc_aborted = True
                             time.sleep(random.uniform(1.5, 3.5))
 
                         # Persist to knowledge store
