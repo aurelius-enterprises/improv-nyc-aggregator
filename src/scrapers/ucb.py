@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import random
+import re
 import cloudscraper
 from bs4 import BeautifulSoup
 from datetime import datetime, timedelta
@@ -56,6 +57,9 @@ class UcbScraper:
         """
         if not date_text:
             return None, False
+
+        # The site now appends a zone abbreviation ("... @ 7:00 PM EST").
+        date_text = re.sub(r"(?<=[AP]M)\s+[A-Z]{2,5}$", "", date_text.strip())
 
         if "@" in date_text:
             try:

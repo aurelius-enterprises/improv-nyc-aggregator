@@ -52,8 +52,10 @@ class MagnetScraper:
         self.session = requests.Session()
         self.session.headers.update(self._random_headers())
 
-    def _make_request(self, url: str, headers: dict = None, max_retries: int = 5):
-        """Make a GET request with retry logic and exponential backoff."""
+    def _make_request(self, url: str, headers: dict = None, max_retries: int = 6):
+        """GET with retries and a long, jittered backoff (3s, 6s, 12s ... capped
+        at 60s).  After a connection error or 403/429/5xx the session is
+        replaced so the next attempt uses a fresh connection and User-Agent."""
         request_headers = self._random_headers()
         if headers:
             request_headers.update(headers)
@@ -68,9 +70,21 @@ class MagnetScraper:
             except requests.exceptions.RequestException as e:
                 if attempt == max_retries - 1:
                     raise e
-                wait_time = (2 ** attempt) + random.uniform(0, 1)
+                status = getattr(getattr(e, "response", None), "status_code", None)
+                if status is not None and status < 500 and status not in (403, 429):
+                    raise e  # other 4xx (404 etc.) will not heal on retry
+                wait_time = min(60, 3 * (2 ** attempt)) + random.uniform(0, 2)
+                resp = getattr(e, "response", None)
+                retry_after = resp.headers.get("Retry-After") if resp is not None else None
+                if retry_after and retry_after.isdigit():
+                    wait_time = max(wait_time, min(int(retry_after), 30))
                 print(f"Request failed, retrying in {wait_time:.1f}s... ({e})")
                 time.sleep(wait_time)
+                self.session = requests.Session()
+                self.session.headers.update(self._random_headers())
+                request_headers = self._random_headers()
+                if headers:
+                    request_headers.update(headers)
 
     # ------------------------------------------------------------------
     # Week URL helpers
@@ -84,13 +98,14 @@ class MagnetScraper:
         increments to cover the full range.
         """
         urls = [self.BASE_URL]  # current week (no param needed)
-        if future_days > 7:
-            start = datetime.now().date()
-            current = start + timedelta(days=7)
-            end = start + timedelta(days=future_days)
-            while current <= end:
-                urls.append(f"{self.BASE_URL}?date={current.isoformat()}")
-                current += timedelta(days=7)
+        # Always include next week too: the dev-mode window is short, and a
+        # failed first page should not leave the issue empty.
+        start = datetime.now().date()
+        current = start + timedelta(days=7)
+        end = start + timedelta(days=max(future_days, 7))
+        while current <= end:
+            urls.append(f"{self.BASE_URL}?date={current.isoformat()}")
+            current += timedelta(days=7)
         return urls
 
     # ------------------------------------------------------------------
@@ -151,7 +166,7 @@ class MagnetScraper:
         """Fetch the full description from an individual show page."""
         try:
             headers = {"Referer": self.BASE_URL}
-            response = self._make_request(url, headers=headers)
+            response = self._make_request(url, headers=headers, max_retries=2)
             soup = BeautifulSoup(response.text, "html.parser")
 
             # Primary: schema.org description
@@ -207,6 +222,8 @@ class MagnetScraper:
         today = datetime.now().date()
         end_date = today + timedelta(days=future_days)
         week_urls = self._get_week_urls(future_days)
+        desc_failures = 0
+        desc_aborted = False
 
         # Grab ensemble info from the richer day-view for today's shows
         today_ensembles = self._fetch_today_ensembles()
@@ -284,8 +301,18 @@ class MagnetScraper:
                         if cached and cached["description"]:
                             description = cached["description"]
                             print(f"  ✓ Cached: {display_title}")
+                        elif desc_aborted:
+                            description = ""
                         else:
                             description = self.fetch_event_description(event_url)
+                            if description:
+                                desc_failures = 0
+                            else:
+                                desc_failures += 1
+                                if desc_failures >= 3:
+                                    print("  🛑 3 consecutive description failures; "
+                                          "skipping remaining description fetches.")
+                                    desc_aborted = True
                             time.sleep(random.uniform(1.5, 3.5))
 
                         # Persist to knowledge store

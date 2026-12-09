@@ -22,6 +22,7 @@ import requests
 from bs4 import BeautifulSoup
 
 from src.models import Event
+from src.scrapers.base import normalize_text
 from src.store import db as store
 from src.utils.formatting import detect_show_format
 
@@ -167,8 +168,7 @@ class BccScraper:
         Squarespace sometimes embeds U+FEFF inside location names
         (``T\ufeffhe BCC Pig Pen``), which then shows up as a separate venue.
         """
-        value = re.sub(r"[\ufeff\u200b\u200c\u200d\u2060]", "", value or "")
-        return " ".join(value.split())
+        return normalize_text(value or "")
 
     @classmethod
     def _extract_venue(cls, soup: BeautifulSoup, entry: dict) -> str:

@@ -105,6 +105,8 @@ def scrape_all(future_days: int, start_date):
         try:
             events = scraper.fetch(future_days=scrape_days)
             print(f"  ✅ {len(events)} events from {name}")
+            if not events:
+                print(f"⚠️ {name}: 0 events")
             all_events.extend(events)
         except Exception as e:
             print(f"  ❌ {name} failed: {e}")
