@@ -28,7 +28,7 @@ from src.venues import lookup as venue_lookup
 
 HASHTAGS = (
     "#NYCImprov #SketchComedy #NYCComedy #ImprovComedy #NYC #Comedy "
-    "#NewYorkCity #Improv #LiveComedy #NYCTheater #ImproveYourFriday"
+    "#NewYorkCity #Improv #LiveComedy #NYCTheater"
 )
 
 SIGNUP_CTA = "Free weekly newsletter → link in bio 🔗"

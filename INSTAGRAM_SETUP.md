@@ -152,15 +152,15 @@ the next scheduled Sunday send will post for real. Watch the
 
 ## Token expiry — important for automation
 
-The long-lived token lasts **60 days**. The job runs weekly, so it's always used
-in time, **but the token itself still expires 60 days after you generate it** and
-the workflow will start failing.
+The long-lived token lasts **60 days**. The workflow
+`.github/workflows/refresh-instagram-token.yml` refreshes it **every Monday**
+(08:00 UTC) via `GET https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=…`
+(`scripts/refresh_instagram_token.py`) and writes the new value back to the
+`INSTAGRAM_ACCESS_TOKEN` secret using the `GH_PAT_SECRETS` token.
 
-Options:
-- **Now:** set a calendar reminder ~55 days out to regenerate (Steps 3–4 + 6).
-- **Better (ask me to build it):** a small scheduled job that calls
-  `GET https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=…`
-  every ~50 days and updates the secret so it never expires.
+The job fails loudly (red run) if the refresh call fails, if the new token has
+under 14 days left, or if the secret can't be written. If it goes red, check the
+run log and re-generate the token manually (Steps 3–4 + 6) before it lapses.
 
 ---
 

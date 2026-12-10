@@ -15,6 +15,7 @@ import sys
 
 import requests
 
+MIN_DAYS_LEFT = 14
 _DEFAULT_API_VERSION = "v25.0"  # refresh endpoint is unversioned, kept for parity
 
 
@@ -39,7 +40,18 @@ def main() -> None:
         print(f"No access_token in refresh response: {data}", file=sys.stderr)
         sys.exit(1)
 
-    days = int(data.get("expires_in", 0)) // 86400
+    try:
+        days = int(data["expires_in"]) // 86400
+    except (KeyError, TypeError, ValueError):
+        print(f"No usable expires_in in refresh response: {data}", file=sys.stderr)
+        sys.exit(1)
+    if days < MIN_DAYS_LEFT:
+        print(
+            f"Refreshed token has only ~{days} days left (< {MIN_DAYS_LEFT}); "
+            "refresh is not extending it — regenerate the token manually.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
     print(f"Refreshed OK — new token valid ~{days} days", file=sys.stderr)
     # ONLY the token on stdout, so `NEW_TOKEN=$(python ...)` captures just this.
     print(new_token)

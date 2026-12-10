@@ -38,5 +38,8 @@ jobs:
             echo "Refresh produced no token — see the step logs above."
             exit 1
           fi
-          printf '%s' "$NEW_TOKEN" | gh secret set INSTAGRAM_ACCESS_TOKEN --repo "$GITHUB_REPOSITORY"
+          if ! printf '%s' "$NEW_TOKEN" | gh secret set INSTAGRAM_ACCESS_TOKEN --repo "$GITHUB_REPOSITORY"; then
+            echo "::error::Could not write the INSTAGRAM_ACCESS_TOKEN secret (GH_PAT_SECRETS expired or lacks Secrets: write?). The refreshed token was NOT saved."
+            exit 1
+          fi
           echo "✅ INSTAGRAM_ACCESS_TOKEN refreshed and updated."
