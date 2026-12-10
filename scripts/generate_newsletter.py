@@ -33,6 +33,7 @@ from src.scrapers.ucb import UcbScraper
 from src.scrapers.secondcity import SecondCityScraper
 from src.scrapers.caveat import CaveatScraper
 from src.scrapers.therat import TheRatScraper
+from src.scrapers.base import normalize_text
 from src.venues import lookup as venue_lookup
 
 SUMMARY_FILE = os.path.join(os.path.dirname(__file__), '..', 'last_newsletter.txt')
@@ -83,9 +84,20 @@ def _time_budget(seconds: int, label: str):
         signal.signal(signal.SIGALRM, old)
 
 
-# Raw per-scraper results of the last scrape_all call ({name: (events|None, error|None, dropped_far)}),
+# Raw per-scraper results of the last scrape_all call ({name: (events|None, error|None, dropped_far, infers_year)}),
 # used by the pre-send health gate.
 LAST_SCRAPE: dict = {}
+
+
+def coverage_gap(events, curated) -> set:
+    """Scraped venue names (normalised, deduped) with no show in the curated output."""
+    scraped = {normalize_text(e.venue) for e in events if e.venue}
+    curated_venues = {
+        normalize_text(show.get("venue"))
+        for day in (curated.get("days") or [])
+        for show in (day.get("shows") or [])
+    }
+    return scraped - curated_venues
 
 
 def apply_gate(report: dict, send: bool, draft: bool, instagram: bool):
@@ -105,7 +117,7 @@ def _blocked_venue_fallback(name, result, start_date, future_days, cfg=None) -> 
 
     LAST_SCRAPE is left untouched so the health gate still reports the venue as degraded.
     """
-    events, error, _ = result
+    events, error = result[0], result[1]
     if events and not error:
         return []
     from scripts.health_check import load_config
@@ -139,13 +151,15 @@ def scrape_all(future_days: int, start_date):
         print(f"\n⏳ Scraping {name}...")
         try:
             events = scraper.fetch(future_days=scrape_days)
-            LAST_SCRAPE[name] = (events, None, getattr(scraper, "dropped_far", 0))
+            LAST_SCRAPE[name] = (events, None, getattr(scraper, "dropped_far", 0),
+                                getattr(scraper, "INFERS_YEAR", False))
             print(f"  ✅ {len(events)} events from {name}")
             if not events:
                 print(f"⚠️ {name}: 0 events")
             all_events.extend(events)
         except Exception as e:
-            LAST_SCRAPE[name] = (None, f"{type(e).__name__}: {e}", getattr(scraper, "dropped_far", 0))
+            LAST_SCRAPE[name] = (None, f"{type(e).__name__}: {e}", getattr(scraper, "dropped_far", 0),
+                                getattr(scraper, "INFERS_YEAR", False))
             print(f"  ❌ {name} failed: {e}")
         all_events.extend(_blocked_venue_fallback(name, LAST_SCRAPE[name], start_date, future_days))
 
@@ -765,13 +779,7 @@ def main(future_days: int = 7, send: bool = False, draft: bool = False,
         print("  ⚠️  Using the uncurated fallback listing (Gemini curation failed).")
 
     # Validate that every scraped venue made it into the curated output.
-    scraped_venues = {e.venue for e in events}
-    curated_venues = {
-        show.get("venue")
-        for day in (curated.get("days") or [])
-        for show in (day.get("shows") or [])
-    }
-    missing = scraped_venues - curated_venues
+    missing = coverage_gap(events, curated)
     if missing:
         print(f"\n  ⚠️  Venue coverage gap — not in curated output: {', '.join(sorted(missing))}")
 

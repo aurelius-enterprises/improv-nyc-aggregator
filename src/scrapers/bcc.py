@@ -29,6 +29,8 @@ from src.utils.formatting import detect_show_format
 
 
 class BccScraper:
+    # Year: reads full ISO dates from the source (no year inference).
+    INFERS_YEAR = False
     BASE_URL = "https://www.brooklyncc.com"
     INDEX_URL = "https://www.brooklyncc.com/show-schedule"
 

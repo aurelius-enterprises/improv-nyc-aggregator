@@ -11,6 +11,8 @@ from src.store import db as store
 from src.utils.formatting import detect_show_format
 
 class PitScraper:
+    # Year: builds dates from month/day text and infers the year (infer_year).
+    INFERS_YEAR = True
     BASE_URL = "https://thepit-nyc.com/calendar/"
 
     USER_AGENTS = [

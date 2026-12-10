@@ -16,6 +16,8 @@ from src.utils.formatting import detect_show_format
 
 
 class TheRatScraper:
+    # Year: full dates from the sitemap slug / ISO times; sitemap lists years of past events.
+    INFERS_YEAR = False
     """Scrape events from The Rat NYC via sitemap + JSON-LD structured data.
 
     The Rat runs on Wix and renders event listings client-side.  We use

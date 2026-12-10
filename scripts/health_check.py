@@ -84,13 +84,16 @@ def _blocked_detail(error):
     return None
 
 
-def evaluate_venue(venue: str, events, error, today: date, cfg: dict, dropped_far: int = 0) -> dict:
+def evaluate_venue(venue: str, events, error, today: date, cfg: dict, dropped_far: int = 0,
+                   infers_year: bool = True) -> dict:
     """events: list[Event] (or None if the scraper raised `error`).
 
     dropped_far: dates the scraper dropped as > max_days_out from today (wrong-year parses);
     they count as out-of-range events for wrong_year, which is never softened for holidays."""
     th = cfg["thresholds"]
     blocked = venue.lower() in {v.lower() for v in cfg.get("known_blocked", [])}
+    if not infers_year:
+        dropped_far = 0  # full source dates: judge only the dates actually returned
     events = events or []
     n = len(events)
     checks = []
@@ -150,9 +153,10 @@ def evaluate_venue(venue: str, events, error, today: date, cfg: dict, dropped_fa
 
 
 def evaluate(results: dict, today: date, cfg: dict | None = None) -> dict:
-    """results: {venue: (events|None, error|None[, dropped_far])}."""
+    """results: {venue: (events|None, error|None[, dropped_far[, infers_year]])}."""
     cfg = cfg or load_config()
-    venues = [evaluate_venue(v, r[0], r[1], today, cfg, r[2] if len(r) > 2 else 0)
+    venues = [evaluate_venue(v, r[0], r[1], today, cfg, r[2] if len(r) > 2 else 0,
+                          r[3] if len(r) > 3 else True)
               for v, r in results.items()]
     overall = max((v["status"] for v in venues), key=RANK.get, default="pass")
     return {"date": today.isoformat(), "status": overall, "venues": venues}
@@ -180,9 +184,11 @@ def scrape(days: int = 14) -> dict:
     results = {}
     for name, scraper in scraper_list():
         try:
-            results[name] = (scraper.fetch(future_days=days), None, getattr(scraper, "dropped_far", 0))
+            results[name] = (scraper.fetch(future_days=days), None, getattr(scraper, "dropped_far", 0),
+                              getattr(scraper, "INFERS_YEAR", False))
         except Exception as e:  # noqa: BLE001
-            results[name] = (None, f"{type(e).__name__}: {e}", getattr(scraper, "dropped_far", 0))
+            results[name] = (None, f"{type(e).__name__}: {e}", getattr(scraper, "dropped_far", 0),
+                              getattr(scraper, "INFERS_YEAR", False))
     return results
 
 

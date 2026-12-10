@@ -14,6 +14,8 @@ from src.utils.formatting import detect_show_format
 
 
 class SecondCityScraper:
+    # Year: GraphQL ISO dates / YYYYMMDD, full source dates.
+    INFERS_YEAR = False
     """Scrape events from Second City New York via their GraphQL API.
 
     The Second City website is a headless WordPress (Faust.js / Next.js)
