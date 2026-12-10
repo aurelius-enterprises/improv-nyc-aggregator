@@ -56,6 +56,34 @@ def _check(name, status, detail=""):
     return {"name": name, "status": status, "detail": detail}
 
 
+_BLOCK_STATUS = re.compile(r"\b(401|403|429)\b")
+
+
+def _blocked_detail(error):
+    """Error class + status when `error` (exception or "Class: msg" string) looks like a block, else None."""
+    if error is None or error == "":
+        return None
+    if isinstance(error, BaseException):
+        cls = type(error).__name__
+        resp = getattr(error, "response", None)
+        code = getattr(resp, "status_code", None)
+        names = [c.__name__ for c in type(error).__mro__]
+        text = f"{cls}: {error}"
+    else:
+        text = str(error)
+        cls = text.split(":", 1)[0].strip()
+        code, names = None, [cls]
+    if code is None:
+        m = _BLOCK_STATUS.search(text)
+        code = int(m.group(1)) if m else None
+    http = any(n == "HTTPError" or n.startswith("Cloudflare") for n in names)
+    if http and code in (401, 403, 429):
+        return f"{cls} {code}"
+    if any(n in ("ConnectionError", "Timeout", "ConnectTimeout", "ReadTimeout") for n in names):
+        return cls
+    return None
+
+
 def evaluate_venue(venue: str, events, error, today: date, cfg: dict, dropped_far: int = 0) -> dict:
     """events: list[Event] (or None if the scraper raised `error`).
 
@@ -72,8 +100,13 @@ def evaluate_venue(venue: str, events, error, today: date, cfg: dict, dropped_fa
     if error or n == 0:
         soft = floor < cfg["fail_on_zero_min"] or in_holiday_window(today, cfg)
         what = f"scraper raised: {error}" if error else "0 events"
-        checks.append(_check("zero_events", "degraded" if soft else "fail",
-                             f"{what} (expected_min {floor})"))
+        bd = _blocked_detail(error)
+        if bd:
+            checks.append(_check("blocked", "degraded" if soft else "fail",
+                                 f"{bd}: {what} (expected_min {floor})"))
+        else:
+            checks.append(_check("zero_events", "degraded" if soft else "fail",
+                                 f"{what} (expected_min {floor})"))
     elif n < floor and in_holiday_window(today, cfg):
         checks.append(_check("zero_events", "degraded", f"{n} events < expected_min {floor} (holiday window)"))
     else:

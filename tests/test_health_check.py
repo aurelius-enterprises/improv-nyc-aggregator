@@ -184,3 +184,45 @@ def test_main_gated_failing_week_drafts_and_exits_1(monkeypatch, tmp_path):
     assert exc.value.code == 1
     assert len(calls["send"]) == 1 and calls["send"][0]["draft"] is True
     assert calls["carousel"] == 0
+
+
+def _check_names(report, venue):
+    v = next(v for v in report["venues"] if v["venue"] == venue)
+    return {c["name"]: c["status"] for c in v["checks"]}
+
+
+def test_http_403_is_blocked_fail():
+    res = full_week()
+    res["PIT"] = (None, "HTTPError: 403 Client Error: Forbidden")
+    r = evaluate(res, TODAY, CFG)
+    assert _check_names(r, "PIT") == {"blocked": "fail"}
+    assert any("check=blocked" in l for l in failing_lines(r))
+
+
+def test_connection_error_is_blocked():
+    res = full_week()
+    res["PIT"] = (None, "ConnectionError: refused")
+    assert _check_names(evaluate(res, TODAY, CFG), "PIT") == {"blocked": "fail"}
+
+
+def test_exception_object_429_is_blocked():
+    import requests
+    resp = requests.Response()
+    resp.status_code = 429
+    res = full_week()
+    res["PIT"] = (None, requests.HTTPError("too many", response=resp))
+    assert _check_names(evaluate(res, TODAY, CFG), "PIT") == {"blocked": "fail"}
+
+
+def test_value_error_stays_zero_events():
+    res = full_week()
+    res["PIT"] = (None, "ValueError: boom")
+    assert _check_names(evaluate(res, TODAY, CFG), "PIT") == {"zero_events": "fail"}
+
+
+def test_known_blocked_403_degraded():
+    res = full_week()
+    res["UCB"] = (None, "HTTPError: 403 Forbidden")
+    r = evaluate(res, TODAY, CFG)
+    assert status(r, "UCB") == "degraded"
+    assert _check_names(r, "UCB") == {"blocked": "degraded"}
