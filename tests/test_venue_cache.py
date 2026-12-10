@@ -127,3 +127,22 @@ def test_schedule_resolves_to_send_from_today():
     assert "github.event_name == 'schedule' && 'send'" in env["MODE"]
     assert "github.event_name == 'schedule' && 'true'" in env["FROM_TODAY_INPUT"]
     assert "github.event.inputs" not in Path(".github/workflows/weekly-newsletter.yml").read_text().split("steps:")[1]
+
+
+def _parse(events, venue="UCB"):
+    return venue_cache.parse_payload(payload(events=events, venue=venue), venue, NOW)[1]
+
+
+def test_wrong_venue_or_source_rejected():
+    other = ev(15, venue="Magnet")
+    bad_src = ev(15); bad_src.source = "magnet"
+    assert _parse([other, bad_src, ev(16, venue="UCB NY")]) == [ev(16, venue="UCB NY")]
+
+
+def test_non_http_url_rejected():
+    js = ev(15); js.url = "javascript:alert(1)"
+    assert _parse([js, ev(16)]) == [ev(16)]
+
+
+def test_good_event_kept():
+    assert _parse([ev(15)]) == [ev(15)]

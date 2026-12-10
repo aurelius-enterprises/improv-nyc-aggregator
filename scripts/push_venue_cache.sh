@@ -20,7 +20,10 @@ else
 fi
 
 mkdir -p "$WT/cache"
-(cd "$REPO" && "$PY" scripts/cache_blocked_venues.py --out "$WT/cache")
+if ! (cd "$REPO" && "$PY" scripts/cache_blocked_venues.py --out "$WT/cache"); then
+  echo "venue-cache: scrape failed for all venues, not pushing" >&2
+  exit 1
+fi
 
 git -C "$WT" add cache/*.json
 # fetched_at changes every run, so any successful scrape yields a commit

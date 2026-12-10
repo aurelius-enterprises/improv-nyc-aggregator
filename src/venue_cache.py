@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import urllib.request
+from urllib.parse import urlparse
 from datetime import date, datetime, timedelta, timezone
 
 from src.config import GITHUB_REPO
@@ -28,6 +29,19 @@ def build_payload(venue: str, events: list, now: datetime | None = None) -> dict
     return {"venue": venue, "fetched_at": now.isoformat(), "events": [e.to_dict() for e in events]}
 
 
+def _safe_url(u: str) -> bool:
+    """Empty is allowed (scrapers can produce it); anything else must be http(s)."""
+    return u == "" or urlparse(u).scheme in ("http", "https")
+
+
+def _event_ok(e: Event, venue: str) -> bool:
+    """Cache files are unreviewed data: the event must belong to this venue and carry only http(s) URLs."""
+    v = venue.lower()
+    if e.source.lower() != v or not e.venue.lower().startswith(v):
+        return False
+    return _safe_url(e.url)
+
+
 def parse_payload(data, venue: str, now: datetime | None = None):
     """Return (fetched_at, events) or raise ValueError. Enforces shape, age and the 500-event cap."""
     now = now or datetime.now(timezone.utc)
@@ -44,7 +58,15 @@ def parse_payload(data, venue: str, now: datetime | None = None):
             raise ValueError(f"stale (fetched {fetched.isoformat()})")
         if fetched - now > timedelta(minutes=10):
             raise ValueError("fetched_at is in the future")
-        return fetched, [Event.from_dict(d) for d in raw[:MAX_EVENTS]]
+        events = []
+        for d in raw[:MAX_EVENTS]:
+            try:
+                e = Event.from_dict(d)
+            except (KeyError, TypeError, ValueError, AttributeError):
+                continue
+            if _event_ok(e, venue):
+                events.append(e)
+        return fetched, events
     except (KeyError, TypeError, AttributeError) as e:
         raise ValueError(f"malformed cache: {e}") from e
 
