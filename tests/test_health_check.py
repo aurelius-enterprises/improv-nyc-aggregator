@@ -112,3 +112,75 @@ def test_gate_leaves_draft_and_passing_alone():
     assert apply_gate({"status": "fail"}, True, True, False) == (True, True, False, False)
     assert apply_gate({"status": "pass"}, True, False, True) == (True, False, True, False)
     assert apply_gate({"status": "degraded"}, True, False, True)[3] is False
+
+
+def test_dropped_far_makes_wrong_year_fail_even_with_no_events():
+    res = full_week()
+    res["PIT"] = ([], None, 25)  # scraper dropped 25 wrong-year dates
+    for today in (date(2026, 12, 28), TODAY):  # holiday window never softens wrong_year
+        r = evaluate(res, today, CFG)
+        assert status(r, "PIT") == "fail"
+        assert any(l.startswith("HEALTH_FAIL venue=PIT check=wrong_year") for l in failing_lines(r))
+
+
+def test_midnight_fallback_counts_as_tba():
+    res = full_week()
+    mid = good(12)
+    for e in mid[:4]:  # time_known=True but 00:00 fallback
+        e.start_time = e.start_time.replace(hour=0)
+    res["Magnet"] = (mid, None)
+    r = evaluate(res, TODAY, CFG)
+    assert status(r, "Magnet") == "fail"
+    assert any("check=format_break" in l for l in failing_lines(r))
+
+
+def test_scraper_error_small_venue_and_holiday_degraded():
+    res = full_week()
+    res["Caveat"] = (None, "ValueError: boom")
+    assert status(evaluate(res, TODAY, CFG), "Caveat") == "degraded"
+    res = full_week()
+    res["PIT"] = (None, "ValueError: boom")
+    assert status(evaluate(res, TODAY, CFG), "PIT") == "fail"
+    assert status(evaluate(res, date(2026, 12, 28), CFG), "PIT") == "degraded"
+
+
+def test_main_gated_failing_week_drafts_and_exits_1(monkeypatch, tmp_path):
+    import pytest
+    import scripts.generate_newsletter as gn
+    import src.emailer.buttondown_sender as bs
+    import types
+    summ = types.ModuleType("src.agents.summarizer")
+    pe = types.ModuleType("src.agents.performer_extractor")
+    penr = types.ModuleType("src.agents.performer_enricher")
+    ig = types.ModuleType("src.instagram.image_generator")
+    for name, mod in (("summarizer", summ), ("performer_extractor", pe),
+                      ("performer_enricher", penr)):
+        monkeypatch.setitem(sys.modules, f"src.agents.{name}", mod)
+    monkeypatch.setitem(sys.modules, "src.instagram.image_generator", ig)
+
+    e = Event(title="Show", venue="PIT", start_time=datetime.now() + timedelta(days=2),
+              description="", url="u", source="s")
+
+    def fake_scrape_all(days, start):
+        gn.LAST_SCRAPE.clear()
+        gn.LAST_SCRAPE["PIT"] = ([], None, 25)  # wrong-year drops -> fail
+        return [e], []
+
+    calls = {"send": [], "carousel": 0}
+    monkeypatch.setattr(gn, "scrape_all", fake_scrape_all)
+    monkeypatch.setattr(gn, "SUMMARY_FILE", str(tmp_path / "s.txt"))
+    monkeypatch.setattr(gn, "HTML_FILE", str(tmp_path / "s.html"))
+    monkeypatch.setattr(gn, "archive_issue", lambda *a, **k: None)
+    pe.extract_performers_from_events = lambda *a, **k: None
+    penr.enrich_performers = lambda *a, **k: None
+    summ.curate_events_json = lambda *a, **k: {
+        "days": [{"shows": [{"venue": "PIT", "title": "Show"}]}]}
+    monkeypatch.setattr(bs, "send_newsletter", lambda **kw: calls["send"].append(kw))
+    ig.generate_carousel = lambda *a, **k: calls.__setitem__("carousel", 1)
+    monkeypatch.setenv("BUTTONDOWN_API_KEY", "x")
+
+    with pytest.raises(SystemExit) as exc:
+        gn.main(send=True, instagram=True)
+    assert exc.value.code == 1
+    assert len(calls["send"]) == 1 and calls["send"][0]["draft"] is True
+    assert calls["carousel"] == 0

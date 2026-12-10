@@ -4,6 +4,7 @@ import json
 import random
 import re
 import requests
+from src.scrapers.base import note_far
 from datetime import datetime, timedelta
 import time
 from src.models import Event
@@ -109,6 +110,7 @@ class CaveatScraper:
         """Return Caveat events occurring within the next ``future_days`` days."""
         events: list[Event] = []
         today = datetime.now().date()
+        self.dropped_far = 0
         end_date = today + timedelta(days=future_days)
 
         try:
@@ -131,6 +133,7 @@ class CaveatScraper:
                     continue
 
                 if start_dt.date() < today or start_dt.date() > end_date:
+                    note_far(self, start_dt, today)
                     continue
 
                 # Extract fields

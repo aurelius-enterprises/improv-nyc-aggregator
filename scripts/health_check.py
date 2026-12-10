@@ -56,8 +56,11 @@ def _check(name, status, detail=""):
     return {"name": name, "status": status, "detail": detail}
 
 
-def evaluate_venue(venue: str, events, error, today: date, cfg: dict) -> dict:
-    """events: list[Event] (or None if the scraper raised `error`)."""
+def evaluate_venue(venue: str, events, error, today: date, cfg: dict, dropped_far: int = 0) -> dict:
+    """events: list[Event] (or None if the scraper raised `error`).
+
+    dropped_far: dates the scraper dropped as > max_days_out from today (wrong-year parses);
+    they count as out-of-range events for wrong_year, which is never softened for holidays."""
     th = cfg["thresholds"]
     blocked = venue.lower() in {v.lower() for v in cfg.get("known_blocked", [])}
     events = events or []
@@ -66,31 +69,35 @@ def evaluate_venue(venue: str, events, error, today: date, cfg: dict) -> dict:
 
     # zero events / scraper error
     floor = cfg["expected_min"].get(venue, 1)
-    if error:
-        checks.append(_check("zero_events", "fail", f"scraper raised: {error}"))
-    elif n == 0:
+    if error or n == 0:
         soft = floor < cfg["fail_on_zero_min"] or in_holiday_window(today, cfg)
+        what = f"scraper raised: {error}" if error else "0 events"
         checks.append(_check("zero_events", "degraded" if soft else "fail",
-                             f"0 events (expected_min {floor})"))
+                             f"{what} (expected_min {floor})"))
     elif n < floor and in_holiday_window(today, cfg):
         checks.append(_check("zero_events", "degraded", f"{n} events < expected_min {floor} (holiday window)"))
     else:
         checks.append(_check("zero_events", "pass", f"{n} events"))
 
     # wrong year / out-of-range dates
-    if n:
+    if n or dropped_far:
+        total = n + dropped_far
         lo = datetime.combine(today - timedelta(days=1), datetime.min.time())
         hi = datetime.combine(today + timedelta(days=th["max_days_out"]), datetime.max.time())
         bad = [e for e in events if e.start_time is None or e.start_time < lo or e.start_time > hi]
-        frac = len(bad) / n
+        nbad = len(bad) + dropped_far
+        frac = nbad / total
         if frac > th["wrong_year_fraction"]:
-            ex = bad[0].start_time.date().isoformat() if bad[0].start_time else "no date"
-            checks.append(_check("wrong_year", "fail", f"{len(bad)}/{n} events out of range (e.g. {ex})"))
+            ex = (bad[0].start_time.date().isoformat() if bad[0].start_time else "no date") if bad else "dropped by scraper"
+            checks.append(_check("wrong_year", "fail", f"{nbad}/{total} events out of range (e.g. {ex})"))
         else:
-            checks.append(_check("wrong_year", "pass", f"{len(bad)}/{n} out of range"))
+            checks.append(_check("wrong_year", "pass", f"{nbad}/{total} out of range"))
 
+    if n:
         # format break
-        tba = sum(1 for e in events if not getattr(e, "time_known", True))
+        # scrapers that can't read a time fall back to midnight with time_known=True
+        tba = sum(1 for e in events if not getattr(e, "time_known", True)
+                  or (e.start_time is not None and e.start_time.hour == 0 and e.start_time.minute == 0))
         blank = sum(1 for e in events if not _INVISIBLE.sub("", e.title or "").strip())
         if blank or tba / n > th["tba_fraction"]:
             checks.append(_check("format_break", "fail", f"{tba}/{n} TBA times, {blank} blank titles"))
@@ -110,9 +117,10 @@ def evaluate_venue(venue: str, events, error, today: date, cfg: dict) -> dict:
 
 
 def evaluate(results: dict, today: date, cfg: dict | None = None) -> dict:
-    """results: {venue: (events|None, error|None)}."""
+    """results: {venue: (events|None, error|None[, dropped_far])}."""
     cfg = cfg or load_config()
-    venues = [evaluate_venue(v, ev, err, today, cfg) for v, (ev, err) in results.items()]
+    venues = [evaluate_venue(v, r[0], r[1], today, cfg, r[2] if len(r) > 2 else 0)
+              for v, r in results.items()]
     overall = max((v["status"] for v in venues), key=RANK.get, default="pass")
     return {"date": today.isoformat(), "status": overall, "venues": venues}
 
@@ -134,9 +142,9 @@ def scrape(days: int = 14) -> dict:
     results = {}
     for name, scraper in scraper_list():
         try:
-            results[name] = (scraper.fetch(future_days=days), None)
+            results[name] = (scraper.fetch(future_days=days), None, getattr(scraper, "dropped_far", 0))
         except Exception as e:  # noqa: BLE001
-            results[name] = (None, f"{type(e).__name__}: {e}")
+            results[name] = (None, f"{type(e).__name__}: {e}", getattr(scraper, "dropped_far", 0))
     return results
 
 

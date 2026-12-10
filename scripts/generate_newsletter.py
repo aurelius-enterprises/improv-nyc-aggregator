@@ -83,7 +83,7 @@ def _time_budget(seconds: int, label: str):
         signal.signal(signal.SIGALRM, old)
 
 
-# Raw per-scraper results of the last scrape_all call ({name: (events|None, error|None)}),
+# Raw per-scraper results of the last scrape_all call ({name: (events|None, error|None, dropped_far)}),
 # used by the pre-send health gate.
 LAST_SCRAPE: dict = {}
 
@@ -122,13 +122,13 @@ def scrape_all(future_days: int, start_date):
         print(f"\n⏳ Scraping {name}...")
         try:
             events = scraper.fetch(future_days=scrape_days)
-            LAST_SCRAPE[name] = (events, None)
+            LAST_SCRAPE[name] = (events, None, getattr(scraper, "dropped_far", 0))
             print(f"  ✅ {len(events)} events from {name}")
             if not events:
                 print(f"⚠️ {name}: 0 events")
             all_events.extend(events)
         except Exception as e:
-            LAST_SCRAPE[name] = (None, f"{type(e).__name__}: {e}")
+            LAST_SCRAPE[name] = (None, f"{type(e).__name__}: {e}", getattr(scraper, "dropped_far", 0))
             print(f"  ❌ {name} failed: {e}")
 
     # Drop events before start_date (i.e., today)
@@ -695,6 +695,8 @@ def main(future_days: int = 7, send: bool = False, draft: bool = False,
 
     if not events:
         print("❌ No events found across any venue.")
+        if gated:
+            sys.exit(1)
         return
 
     # 2. Extract performers from descriptions and enrich handles (non-blocking).

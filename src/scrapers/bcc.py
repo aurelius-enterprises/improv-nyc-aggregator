@@ -16,6 +16,7 @@ import json
 import random
 import re
 import time
+from src.scrapers.base import note_far
 from datetime import datetime, timedelta
 
 import requests
@@ -194,6 +195,7 @@ class BccScraper:
     def fetch(self, future_days: int = 7) -> list[Event]:
         events: list[Event] = []
         today = datetime.now().date()
+        self.dropped_far = 0
         end_date = today + timedelta(days=future_days)
 
         try:
@@ -221,6 +223,7 @@ class BccScraper:
 
             start_dt = data["start_dt"]
             if start_dt.date() < today or start_dt.date() > end_date:
+                note_far(self, start_dt, today)
                 continue
 
             title = data["title"]

@@ -32,3 +32,15 @@ def infer_year(month: int, now: datetime | None = None, day: int = 1) -> int:
         if best_gap is None or gap < best_gap:
             best, best_gap = year, gap
     return best
+
+
+MAX_DAYS_OUT = 60  # keep in sync with thresholds.max_days_out in health.yaml
+
+
+def note_far(scraper, event_date, today) -> None:
+    """Count a date the scraper is about to drop that is implausibly far from today
+    (e.g. a wrong-year parse), so the health check can still see it."""
+    d = event_date.date() if isinstance(event_date, datetime) else event_date
+    t = today.date() if isinstance(today, datetime) else today
+    if abs((d - t).days) > MAX_DAYS_OUT:
+        scraper.dropped_far = getattr(scraper, "dropped_far", 0) + 1
