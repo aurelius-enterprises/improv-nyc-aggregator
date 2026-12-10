@@ -1,0 +1,6 @@
+# GitHub logins of the engineering loop's fix sessions. A PR authored by one of these is treated as an auto-fix PR
+# even without the label. One login per line; # starts a comment.
+# The fix sessions run as the GitHub App aurelius-eng-loop (App ID 6120323). REST names its PRs' author
+# "aurelius-eng-loop[bot]"; gh's --json author gives "app/aurelius-eng-loop". Both forms are listed.
+aurelius-eng-loop[bot]
+app/aurelius-eng-loop

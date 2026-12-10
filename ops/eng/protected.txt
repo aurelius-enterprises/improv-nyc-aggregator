@@ -16,3 +16,8 @@ health.yaml
 scripts/generate_newsletter.py
 src/emailer/**
 src/instagram/**
+scripts/send_summary_email.py
+scripts/delete_last_carousel.py
+scripts/refresh_instagram_token.py
+src/config.py
+docs/**
