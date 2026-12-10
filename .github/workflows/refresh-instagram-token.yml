@@ -4,9 +4,9 @@ name: Refresh Instagram Token
 # not expired) extends it another 60. Running weekly keeps INSTAGRAM_ACCESS_TOKEN from
 # ever lapsing.
 #
-# Requires a secret GH_PAT_SECRETS: a fine-grained Personal Access Token scoped to this
-# repo with "Secrets" repository permission = Read and write (the default GITHUB_TOKEN
-# cannot write Actions secrets).
+# Requires a secret GH_PAT_SECRETS: a fine-grained Personal Access Token with resource owner
+# aurelius-enterprises, repository improv-nyc-aggregator only, and "Secrets" repository
+# permission = Read and write (the default GITHUB_TOKEN cannot write Actions secrets).
 #
 # NOTE: scheduled workflows only run from the DEFAULT branch, so the weekly cron takes
 # effect once this file is on `main`. You can run it any time via "Run workflow".

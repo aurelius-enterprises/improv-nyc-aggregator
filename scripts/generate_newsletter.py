@@ -43,7 +43,7 @@ ARCHIVE_DIR = os.path.join(os.path.dirname(__file__), '..', 'docs', 'archive')
 # --post-instagram (publish) step, so posting doesn't have to re-scrape.
 CAROUSEL_STATE_FILE = os.path.join(os.path.dirname(__file__), '..', 'last_carousel.json')
 # Public repo that hosts the carousel images for Instagram to fetch by URL.
-IG_IMAGE_REPO = "james-wall/improv-nyc-aggregator"
+from src.config import IG_IMAGE_REPO, SITE_URL  # noqa: E402
 # Branch the images are pushed to (override for branch-based dry-runs).
 IG_IMAGE_BRANCH = os.getenv("CAROUSEL_IMAGE_BRANCH", "main")
 
@@ -365,7 +365,7 @@ def build_newsletter_html(curated: dict, date_range: str, extras: list | None = 
         Here's a curated digest of what caught our eye on NYC improv &amp; sketch stages this week. Just the stuff we'd actually tell a friend about.
       </p>
       <p style="margin: 0 0 20px 0; font-size: 14px; line-height: 1.6; color: #b8b0b4;">
-        Forwarded this? <a href="https://james-wall.github.io/improv-nyc-aggregator" style="color: #FFD700;">Subscribe here</a> so you don't miss next week.
+        Forwarded this? <a href="{SITE_URL}" style="color: #FFD700;">Subscribe here</a> so you don't miss next week.
       </p>
     </td>
   </tr>
@@ -395,7 +395,7 @@ def build_newsletter_html(curated: dict, date_range: str, extras: list | None = 
         &mdash; The NYC Improv &amp; Sketch Digest crew &#127908;
       </p>
       <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #b8b0b4;">
-        Know someone who'd like this? Send them to <a href="https://james-wall.github.io/improv-nyc-aggregator" style="color: #FFD700;">ourscene</a>.
+        Know someone who'd like this? Send them to <a href="{SITE_URL}" style="color: #FFD700;">ourscene</a>.
       </p>
     </td>
   </tr>
@@ -413,7 +413,7 @@ def build_newsletter_html(curated: dict, date_range: str, extras: list | None = 
         to get it in front of our readers.
       </p>
       <p style="margin: 8px 0 0 0; font-size: 11px; color: #ffcc80;">
-        <a href="https://james-wall.github.io/improv-nyc-aggregator" style="color: #FFD700; text-decoration: none;">ourscene &middot; NYC</a>
+        <a href="{SITE_URL}" style="color: #FFD700; text-decoration: none;">ourscene &middot; NYC</a>
       </p>
     </td>
   </tr>
@@ -441,7 +441,7 @@ def build_plaintext_newsletter(curated: dict, date_range: str, extras: list | No
     )
     lines.append("")
     lines.append(
-        "Forwarded this? Subscribe at https://james-wall.github.io/improv-nyc-aggregator"
+        f"Forwarded this? Subscribe at {SITE_URL}"
     )
     lines.append("")
 
@@ -477,12 +477,12 @@ def build_plaintext_newsletter(curated: dict, date_range: str, extras: list | No
     lines.append("")
     lines.append("— The NYC Improv & Sketch Digest crew")
     lines.append("")
-    lines.append("Know someone who'd like this? Send them to https://james-wall.github.io/improv-nyc-aggregator")
+    lines.append(f"Know someone who'd like this? Send them to {SITE_URL}")
     lines.append("")
     lines.append("---")
     lines.append("Venues we follow: The PIT · Magnet · BCC · UCB · Second City NY · Caveat · The Rat")
     lines.append("Got a tip or want to be featured? Reply to this email.")
-    lines.append("ourscene · NYC — https://james-wall.github.io/improv-nyc-aggregator")
+    lines.append(f"ourscene · NYC — {SITE_URL}")
     return "\n".join(lines)
 
 

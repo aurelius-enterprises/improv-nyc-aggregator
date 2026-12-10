@@ -1,0 +1,18 @@
+# Paths an automatic fix PR (label auto-fix) may never touch. One glob per line; # starts a comment.
+# Vendored gate: ops/eng/autofix_gate.py (copied from revenue-agent).
+
+# the gate itself and its lists
+ops/eng/**
+
+# CI and session config
+.github/**
+.claude/**
+
+# health gate
+scripts/health_check.py
+health.yaml
+
+# anything that sends email or posts to Instagram (generate_newsletter.py mixes scraping and sending)
+scripts/generate_newsletter.py
+src/emailer/**
+src/instagram/**

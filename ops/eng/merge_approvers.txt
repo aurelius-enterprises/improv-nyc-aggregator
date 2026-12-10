@@ -1,0 +1,4 @@
+# Logins whose `eng-merge/approved` commit status lets an auto-fix PR pass the auto-fix-paths check (and so merge).
+# Only James's own gh login, used by eng-merge on the VM. The auto-fix App has no statuses permission, so it cannot
+# grant this itself. One login per line; # starts a comment. Covered by the ops/eng/** rule in protected.txt.
+james-wall
