@@ -226,3 +226,48 @@ def test_known_blocked_403_degraded():
     r = evaluate(res, TODAY, CFG)
     assert status(r, "UCB") == "degraded"
     assert _check_names(r, "UCB") == {"blocked": "degraded"}
+
+
+def test_rat_like_far_past_drops_not_counted():
+    res = full_week()
+    res["The Rat"] = (good(7), None, 700, False)  # INFERS_YEAR False
+    r = evaluate(res, TODAY, CFG)
+    assert status(r, "The Rat") == "pass"
+
+
+def test_pit_dropped_far_25_still_fails():
+    res = full_week()
+    res["PIT"] = (good(10), None, 25, True)
+    assert status(evaluate(res, TODAY, CFG), "PIT") == "fail"
+
+
+def test_second_city_like_returned_in_window_passes():
+    res = full_week()
+    res["Second City"] = (good(11), None, 13, False)
+    assert status(evaluate(res, TODAY, CFG), "Second City") == "pass"
+
+
+def test_returned_far_dates_still_fail_without_year_inference():
+    res = full_week()
+    res["The Rat"] = ([ev(1 + i % 14, year=2025) for i in range(10)], None, 0, False)
+    assert status(evaluate(res, TODAY, CFG), "The Rat") == "fail"
+
+
+def test_note_far_only_counts_for_infers_year():
+    from src.scrapers.base import note_far
+    from src.scrapers.pit import PitScraper
+    from src.scrapers.therat import TheRatScraper
+    assert PitScraper.INFERS_YEAR is True and TheRatScraper.INFERS_YEAR is False
+    for cls, want in ((PitScraper, 1), (TheRatScraper, 0)):
+        sc = cls.__new__(cls)
+        note_far(sc, datetime(2020, 1, 1), datetime(2026, 3, 10))
+        assert getattr(sc, "dropped_far", 0) == want
+
+
+def test_coverage_gap_normalised_and_deduped():
+    from scripts.generate_newsletter import coverage_gap
+    mk = lambda v: Event(title="t", venue=v, start_time=datetime(2026, 3, 11, 20), description="",
+                         url="u", source="s")
+    events = [mk("BCC T﻿he BCC Pig Pen"), mk("BCC The BCC Pig Pen"), mk("Kept")]
+    curated = {"days": [{"shows": [{"venue": "Kept"}]}]}
+    assert coverage_gap(events, curated) == {"BCC The BCC Pig Pen"}

@@ -13,6 +13,8 @@ from src.utils.formatting import detect_show_format
 
 
 class CaveatScraper:
+    # Year: full ISO dates from the source.
+    INFERS_YEAR = False
     """Scrape events from Caveat NYC via Eventbrite's organizer page.
 
     Caveat uses Eventbrite for ticketing.  The organizer page embeds a

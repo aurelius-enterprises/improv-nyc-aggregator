@@ -39,7 +39,12 @@ MAX_DAYS_OUT = 60  # keep in sync with thresholds.max_days_out in health.yaml
 
 def note_far(scraper, event_date, today) -> None:
     """Count a date the scraper is about to drop that is implausibly far from today
-    (e.g. a wrong-year parse), so the health check can still see it."""
+    (e.g. a wrong-year parse), so the health check can still see it.
+
+    Only scrapers with INFERS_YEAR = True are counted: the others read full dates from the
+    source, so a far date is just a long archive/lookahead, not a wrong-year parse."""
+    if not getattr(scraper, "INFERS_YEAR", False):
+        return
     d = event_date.date() if isinstance(event_date, datetime) else event_date
     t = today.date() if isinstance(today, datetime) else today
     if abs((d - t).days) > MAX_DAYS_OUT:

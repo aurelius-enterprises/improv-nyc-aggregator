@@ -13,6 +13,8 @@ from src.utils.formatting import detect_show_format
 
 
 class UcbScraper:
+    # Year: card dates carry the year ("%B %d, %Y").
+    INFERS_YEAR = False
     """Scrape events from UCB Comedy (New York) via their shows listing page.
 
     The ``/shows/new-york/`` page is server-side rendered by WP Grid Builder

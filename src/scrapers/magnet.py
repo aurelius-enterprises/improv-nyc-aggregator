@@ -12,6 +12,8 @@ from src.utils.formatting import detect_show_format
 
 
 class MagnetScraper:
+    # Year: derives the year from the calendar header (falls back to today) and rolls Dec -> Jan itself.
+    INFERS_YEAR = True
     """Scrape events from Magnet Theater's weekly calendar.
 
     Uses the week view (/calendar/week/) which renders a 7-day HTML table.
