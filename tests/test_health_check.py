@@ -45,7 +45,7 @@ def test_pit_wrong_year_fails():
     res["PIT"] = ([ev(1 + i % 14, year=2025) for i in range(25)], None)
     r = evaluate(res, TODAY, CFG)
     assert status(r, "PIT") == "fail" and r["status"] == "fail"
-    assert any(l.startswith("HEALTH_FAIL venue=PIT check=wrong_year") for l in failing_lines(r))
+    assert any(l.startswith("HEALTH_FAIL venue=pit check=wrong_year") for l in failing_lines(r))
 
 
 def test_zero_with_high_expected_min_fails():
@@ -120,7 +120,7 @@ def test_dropped_far_makes_wrong_year_fail_even_with_no_events():
     for today in (date(2026, 12, 28), TODAY):  # holiday window never softens wrong_year
         r = evaluate(res, today, CFG)
         assert status(r, "PIT") == "fail"
-        assert any(l.startswith("HEALTH_FAIL venue=PIT check=wrong_year") for l in failing_lines(r))
+        assert any(l.startswith("HEALTH_FAIL venue=pit check=wrong_year") for l in failing_lines(r))
 
 
 def test_midnight_fallback_counts_as_tba():

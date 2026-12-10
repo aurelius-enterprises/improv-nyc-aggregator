@@ -125,8 +125,13 @@ def evaluate(results: dict, today: date, cfg: dict | None = None) -> dict:
     return {"date": today.isoformat(), "status": overall, "venues": venues}
 
 
+def _slug(name: str) -> str:
+    """Lowercase a_z0_9 slug (the eng loop's smoke reader parses `venue=` / `check=` with that charset)."""
+    return re.sub(r"[^a-z0-9]+", "_", str(name).lower()).strip("_")[:32] or "unknown"
+
+
 def failing_lines(report: dict) -> list[str]:
-    return [f"HEALTH_FAIL venue={v['venue']} check={c['name']} detail={c['detail']}"
+    return [f"HEALTH_FAIL venue={_slug(v['venue'])} check={_slug(c['name'])} detail={c['detail']}"
             for v in report["venues"] for c in v["checks"] if c["status"] == "fail"]
 
 
@@ -161,7 +166,7 @@ def main(argv=None) -> int:
         with open(summary, "a", encoding="utf-8") as f:
             f.write(markdown(report))
     for line in failing_lines(report):
-        print(line)
+        print(f"::error::{line}")
     return 1 if report["status"] == "fail" else 0
 
 

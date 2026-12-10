@@ -687,7 +687,7 @@ def main(future_days: int = 7, send: bool = False, draft: bool = False,
         from scripts.health_check import evaluate, failing_lines
         report = evaluate(dict(LAST_SCRAPE), today)
         for line in failing_lines(report):
-            print(line)
+            print(f"::error::{line}")
         send, draft, instagram, gated = apply_gate(report, send, draft, instagram)
         if gated:
             print("🚫 Scraper health check FAILED: not sending or posting. "
