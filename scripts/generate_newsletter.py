@@ -84,7 +84,7 @@ def _time_budget(seconds: int, label: str):
         signal.signal(signal.SIGALRM, old)
 
 
-# Raw per-scraper results of the last scrape_all call ({name: (events|None, error|None, dropped_far)}),
+# Raw per-scraper results of the last scrape_all call ({name: (events|None, error|None, dropped_far, infers_year)}),
 # used by the pre-send health gate.
 LAST_SCRAPE: dict = {}
 
@@ -117,7 +117,7 @@ def _blocked_venue_fallback(name, result, start_date, future_days, cfg=None) -> 
 
     LAST_SCRAPE is left untouched so the health gate still reports the venue as degraded.
     """
-    events, error, _ = result
+    events, error = result[0], result[1]
     if events and not error:
         return []
     from scripts.health_check import load_config

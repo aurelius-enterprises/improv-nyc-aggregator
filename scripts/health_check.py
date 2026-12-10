@@ -153,7 +153,7 @@ def evaluate_venue(venue: str, events, error, today: date, cfg: dict, dropped_fa
 
 
 def evaluate(results: dict, today: date, cfg: dict | None = None) -> dict:
-    """results: {venue: (events|None, error|None[, dropped_far])}."""
+    """results: {venue: (events|None, error|None[, dropped_far[, infers_year]])}."""
     cfg = cfg or load_config()
     venues = [evaluate_venue(v, r[0], r[1], today, cfg, r[2] if len(r) > 2 else 0,
                           r[3] if len(r) > 3 else True)

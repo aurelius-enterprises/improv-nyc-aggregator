@@ -146,3 +146,32 @@ def test_non_http_url_rejected():
 
 def test_good_event_kept():
     assert _parse([ev(15)]) == [ev(15)]
+
+
+def test_real_scrape_all_with_four_tuple_results(monkeypatch):
+    # scrape_all stores 4-tuples in LAST_SCRAPE and passes them to _blocked_venue_fallback; a stale 3-tuple unpack
+    # there crashed every run (review of PR #30). Run the real scrape_all with stub scrapers, cache lookups off.
+    today = date.today()
+
+    class Stub:
+        INFERS_YEAR = False
+        dropped_far = 0
+
+        def __init__(self, events=None, boom=False):
+            self.events, self.boom = events or [], boom
+
+        def fetch(self, future_days=7):
+            if self.boom:
+                raise RuntimeError("blocked")
+            return list(self.events)
+
+    ev = Event(title="Show", venue="PIT", start_time=datetime.combine(today + timedelta(days=1), datetime.min.time()).replace(hour=19),
+               url="https://example.com/s", source="pit", description="")
+    for cls in ("PitScraper", "MagnetScraper", "BccScraper", "SecondCityScraper", "CaveatScraper", "TheRatScraper"):
+        monkeypatch.setattr(gn, cls, lambda ev=ev: Stub([ev]))
+    monkeypatch.setattr(gn, "UcbScraper", lambda: Stub(boom=True))
+    monkeypatch.setattr(venue_cache, "fetch_cached_events", lambda *a, **k: [])
+    out = gn.scrape_all(7, today + timedelta(days=1))
+    assert len(out) >= 1
+    assert all(len(v) == 4 for v in gn.LAST_SCRAPE.values())
+    assert gn.LAST_SCRAPE["UCB"][0] is None and gn.LAST_SCRAPE["UCB"][1].startswith("RuntimeError")
