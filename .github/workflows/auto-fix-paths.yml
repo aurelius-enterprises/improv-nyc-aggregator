@@ -1,15 +1,18 @@
 # Hard gate for automatic fix PRs (plan "Hard gate against self-modification"). A PR labelled `auto-fix` (or with a
 # commit by "Helper Eng Loop") fails this check if it touches a path in ops/eng/protected.txt, changes a DB migration,
 # or carries a say-so quote in its body (a say-so never counts for auto-fix PRs). Other PRs pass at once.
-# pull_request_target: the workflow, the gate script and the path list all come from the base branch, so a PR cannot
-# loosen the check it is judged by. Nothing from the PR is checked out or run; only the GitHub API is read.
+# James chose 2026-12-10 ("Switch to pull_request"): this repo is public and its pull_request_target workflows never
+# start (startup_failure on every run; the same file runs in the private revenue-agent), so it runs on pull_request.
+# Still safe: the eng-loop App token has no `workflows` permission, so a fix PR cannot change this file; the step
+# below checks out the gate script and path list from the default branch, never from the PR; nothing from the PR is
+# checked out or run, only the GitHub API is read; and eng-merge applies this repo's path list itself.
 # For auto-fix PRs the check also needs the commit status `eng-merge/approved` on the head SHA, created by a login in
 # ops/eng/merge_approvers.txt (James's gh, posted by eng-merge after its gate and CI passed); the App has no statuses
 # permission, so it cannot merge its own PR. eng-merge then re-runs this workflow so the check turns green.
 # Make `auto-fix-paths` a required check on main.
 name: auto-fix-paths
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, synchronize, labeled, unlabeled, edited]
 permissions:
   contents: read
