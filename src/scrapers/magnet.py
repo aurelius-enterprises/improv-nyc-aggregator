@@ -2,6 +2,7 @@ import random
 import re
 import requests
 from bs4 import BeautifulSoup
+from src.scrapers.base import note_far
 from datetime import datetime, timedelta
 from dateutil.relativedelta import relativedelta
 import time
@@ -220,6 +221,7 @@ class MagnetScraper:
         """
         events: list[Event] = []
         today = datetime.now().date()
+        self.dropped_far = 0
         end_date = today + timedelta(days=future_days)
         week_urls = self._get_week_urls(future_days)
         desc_failures = 0
@@ -258,6 +260,7 @@ class MagnetScraper:
                     if event_date is None:
                         continue
                     if event_date.date() < today or event_date.date() > end_date:
+                        note_far(self, event_date, today)
                         continue
 
                     for event_div in cell.select("div.an-event"):

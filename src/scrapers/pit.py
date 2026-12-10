@@ -1,6 +1,7 @@
 import random
 import requests
 from bs4 import BeautifulSoup
+from src.scrapers.base import note_far
 from datetime import datetime, timedelta
 from dateutil.relativedelta import relativedelta
 import time
@@ -115,6 +116,7 @@ class PitScraper:
         events = []
         month_params = self._get_month_params_for_range(future_days)
         today = datetime.combine(datetime.now().date(), datetime.min.time())
+        self.dropped_far = 0
         end_date = today + timedelta(days=future_days)
         consecutive_failures = 0
         MAX_CONSECUTIVE_FAILURES = 5
@@ -139,6 +141,8 @@ class PitScraper:
                     )
 
                     if event_date is None or not (today <= event_date <= end_date):
+                        if event_date is not None:
+                            note_far(self, event_date, today)
                         continue
 
                     for item in day.select("ul.events > li.event"):

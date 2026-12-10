@@ -4,6 +4,7 @@ import random
 import re
 import cloudscraper
 from bs4 import BeautifulSoup
+from src.scrapers.base import note_far
 from datetime import datetime, timedelta
 import time
 from src.models import Event
@@ -102,6 +103,7 @@ class UcbScraper:
         """
         events: list[Event] = []
         today = datetime.now().date()
+        self.dropped_far = 0
         end_date = today + timedelta(days=future_days)
 
         try:
@@ -125,6 +127,7 @@ class UcbScraper:
                 if not start_dt:
                     continue
                 if start_dt.date() < today or start_dt.date() > end_date:
+                    note_far(self, start_dt, today)
                     continue
 
                 # Title and URL

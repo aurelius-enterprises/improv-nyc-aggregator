@@ -1,0 +1,28 @@
+name: Scraper Health
+
+on:
+  schedule:
+    - cron: '0 14 * * *'
+  workflow_dispatch:
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Run health check
+        run: python scripts/health_check.py --out scraper-health.json
+      - name: Upload health JSON
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scraper-health
+          path: scraper-health.json
+          if-no-files-found: warn

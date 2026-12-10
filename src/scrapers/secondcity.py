@@ -4,6 +4,7 @@ import random
 import base64
 import json
 import requests
+from src.scrapers.base import note_far
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 import time
@@ -147,6 +148,7 @@ class SecondCityScraper:
         """
         events: list[Event] = []
         today = datetime.now().date()
+        self.dropped_far = 0
         end_date = today + timedelta(days=future_days)
 
         try:
@@ -203,6 +205,7 @@ class SecondCityScraper:
                             continue
 
                         if start_dt.date() < today or start_dt.date() > end_date:
+                            note_far(self, start_dt, today)
                             continue
 
                         sold_out = instance.get("soldOut", False)
@@ -239,6 +242,7 @@ class SecondCityScraper:
                             continue
 
                         if event_date.date() < today or event_date.date() > end_date:
+                            note_far(self, event_date, today)
                             continue
 
                         show_id = store.upsert_show(

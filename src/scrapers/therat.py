@@ -5,6 +5,7 @@ import random
 import re
 import requests
 from bs4 import BeautifulSoup
+from src.scrapers.base import note_far
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 import time
@@ -153,6 +154,7 @@ class TheRatScraper:
         """
         events: list[Event] = []
         today = datetime.now().date()
+        self.dropped_far = 0
         end_date = today + timedelta(days=future_days)
 
         try:
@@ -166,6 +168,8 @@ class TheRatScraper:
                 slug_date = self._parse_slug_date(url)
                 if slug_date and slug_date.date() >= today and slug_date.date() <= end_date:
                     candidate_urls.append(url)
+                elif slug_date:
+                    note_far(self, slug_date, today)
                 elif not slug_date:
                     # No date in slug — we can't tell, so skip
                     # (most undated slugs are old/recurring)
@@ -251,6 +255,7 @@ class TheRatScraper:
                 if not start_dt:
                     continue
                 if start_dt.date() < today or start_dt.date() > end_date:
+                    note_far(self, start_dt, today)
                     continue
 
                 # Persist to knowledge store

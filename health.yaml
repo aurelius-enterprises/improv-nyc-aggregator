@@ -1,0 +1,21 @@
+# Scraper health thresholds (read by scripts/health_check.py and the pre-send gate).
+thresholds:
+  wrong_year_fraction: 0.05   # > this share of a venue's events out of range -> fail
+  max_days_out: 60            # events further out than this are suspect
+  tba_fraction: 0.10          # > this share of events with no time -> fail
+# Static per-venue floor. 0 events fails when expected_min >= fail_on_zero_min, else degraded.
+fail_on_zero_min: 10
+expected_min:
+  PIT: 20
+  BCC: 15
+  Magnet: 10
+  UCB: 10
+  Second City: 3
+  Caveat: 3
+  The Rat: 2
+# Venues known to block us: always reported degraded, never fail.
+known_blocked: [ucb]
+# Holiday window (month, day) inclusive; zero/low counts become degraded.
+holiday_window:
+  start: [12, 22]
+  end: [1, 2]

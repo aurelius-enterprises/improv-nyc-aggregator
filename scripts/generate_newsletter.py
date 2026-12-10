@@ -83,8 +83,26 @@ def _time_budget(seconds: int, label: str):
         signal.signal(signal.SIGALRM, old)
 
 
+# Raw per-scraper results of the last scrape_all call ({name: (events|None, error|None, dropped_far)}),
+# used by the pre-send health gate.
+LAST_SCRAPE: dict = {}
+
+
+def apply_gate(report: dict, send: bool, draft: bool, instagram: bool):
+    """Pre-send gate: on any failing venue, downgrade send/instagram to a Buttondown draft.
+
+    Returns (send, draft, instagram, gated). Draft-only runs are unchanged.
+    """
+    if report.get("status") != "fail" or draft and not instagram:
+        return send, draft, instagram, False
+    if not (send or instagram):
+        return send, draft, instagram, False
+    return True, True, False, True
+
+
 def scrape_all(future_days: int, start_date):
     """Run all scrapers and return events filtered to >= start_date."""
+    LAST_SCRAPE.clear()
     scrapers = [
         ("PIT", PitScraper()),
         ("Magnet", MagnetScraper()),
@@ -104,11 +122,13 @@ def scrape_all(future_days: int, start_date):
         print(f"\n⏳ Scraping {name}...")
         try:
             events = scraper.fetch(future_days=scrape_days)
+            LAST_SCRAPE[name] = (events, None, getattr(scraper, "dropped_far", 0))
             print(f"  ✅ {len(events)} events from {name}")
             if not events:
                 print(f"⚠️ {name}: 0 events")
             all_events.extend(events)
         except Exception as e:
+            LAST_SCRAPE[name] = (None, f"{type(e).__name__}: {e}", getattr(scraper, "dropped_far", 0))
             print(f"  ❌ {name} failed: {e}")
 
     # Drop events before start_date (i.e., today)
@@ -682,8 +702,22 @@ def main(future_days: int = 7, send: bool = False, draft: bool = False,
     events, extras = scrape_all(future_days, start_date)
     print(f"\n📅 Total: {len(events)} curated-eligible + {len(extras)} extras events in window")
 
+    # Pre-send health gate: a failing venue means no send and no Instagram post, draft only.
+    gated = False
+    if send or instagram:
+        from scripts.health_check import evaluate, failing_lines
+        report = evaluate(dict(LAST_SCRAPE), today)
+        for line in failing_lines(report):
+            print(f"::error::{line}")
+        send, draft, instagram, gated = apply_gate(report, send, draft, instagram)
+        if gated:
+            print("🚫 Scraper health check FAILED: not sending or posting. "
+                  "Saving a Buttondown draft only, then exiting non-zero.")
+
     if not events:
         print("❌ No events found across any venue.")
+        if gated:
+            sys.exit(1)
         return
 
     # 2. Extract performers from descriptions and enrich handles (non-blocking).
@@ -770,6 +804,10 @@ def main(future_days: int = 7, send: bool = False, draft: bool = False,
                 print(f"❌ Email send failed: {e}")
                 print("   Make sure GMAIL_ADDRESS and GMAIL_APP_PASSWORD are set.")
                 sys.exit(1)
+
+    if gated:
+        print("🚫 Draft saved; exiting non-zero because the scraper health gate failed.")
+        sys.exit(1)
 
     # 6. Optionally generate the Instagram carousel.
     #    GENERATION ONLY — publishing happens in a separate step (--post-instagram)
