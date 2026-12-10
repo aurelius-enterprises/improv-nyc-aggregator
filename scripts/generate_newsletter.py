@@ -609,6 +609,18 @@ def _wait_for_url(url: str, timeout: int = 120, interval: int = 5) -> bool:
     return False
 
 
+def _wait_for_all_urls(urls: list[str], total_timeout: int = 300, interval: int = 5) -> bool:
+    """Wait for every URL to return 200 within one bounded total budget (default 5 min)."""
+    import time
+    deadline = time.time() + total_timeout
+    for url in urls:
+        remaining = max(int(deadline - time.time()), 0)
+        if not _wait_for_url(url, timeout=max(remaining, 1), interval=interval):
+            print(f"  ⚠️  Not reachable within the wait budget: {url}")
+            return False
+    return True
+
+
 def post_instagram_from_state(dry_run: bool = False) -> None:
     """Publish (or dry-run) the carousel using state saved by a prior --instagram run.
 
@@ -636,18 +648,27 @@ def post_instagram_from_state(dry_run: bool = False) -> None:
     label = "DRY RUN — " if dry_run else ""
     print(f"\n📸 {label}Posting carousel ({len(img_urls)} slides) from '{IG_IMAGE_BRANCH}'")
 
-    # Make sure the first image is actually live before handing URLs to Instagram.
-    if not _wait_for_url(img_urls[0]):
-        print(f"❌ Carousel image not reachable: {img_urls[0]}")
+    # Make sure EVERY slide is live before handing URLs to Instagram (a late
+    # slide 3 caused a 9004 on Sep 27). One shared deadline bounds the total wait.
+    if not _wait_for_all_urls(img_urls):
+        print("❌ Carousel image(s) not reachable (see above).")
         print("   (Are the images committed + pushed to the public repo/branch?)")
         sys.exit(1)
 
     from src.instagram.poster import post_carousel
     try:
-        post_carousel(image_urls=img_urls, caption=state["caption"], dry_run=dry_run)
+        media_id = post_carousel(image_urls=img_urls, caption=state["caption"], dry_run=dry_run)
     except Exception as e:
         print(f"❌ Instagram carousel {'dry-run' if dry_run else 'post'} failed: {e}")
         sys.exit(1)
+
+    if not dry_run:
+        # Best-effort numbers; never fails the run.
+        try:
+            from src.instagram.insights import collect_and_record
+            collect_and_record(media_id)
+        except Exception as e:
+            print(f"  ⚠️  Instagram insights skipped: {type(e).__name__}")
 
 
 def main(future_days: int = 7, send: bool = False, draft: bool = False,

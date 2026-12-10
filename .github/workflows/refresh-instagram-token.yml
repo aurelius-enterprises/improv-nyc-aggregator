@@ -34,9 +34,13 @@ jobs:
         run: |
           # Capture the new token via stdout; diagnostics go to stderr (kept out of the var).
           NEW_TOKEN="$(python scripts/refresh_instagram_token.py)"
+          echo "::add-mask::$NEW_TOKEN"
           if [ -z "$NEW_TOKEN" ]; then
             echo "Refresh produced no token — see the step logs above."
             exit 1
           fi
-          printf '%s' "$NEW_TOKEN" | gh secret set INSTAGRAM_ACCESS_TOKEN --repo "$GITHUB_REPOSITORY"
+          if ! printf '%s' "$NEW_TOKEN" | gh secret set INSTAGRAM_ACCESS_TOKEN --repo "$GITHUB_REPOSITORY"; then
+            echo "::error::Could not write the INSTAGRAM_ACCESS_TOKEN secret (GH_PAT_SECRETS expired or lacks Secrets: write?). The refreshed token was NOT saved."
+            exit 1
+          fi
           echo "✅ INSTAGRAM_ACCESS_TOKEN refreshed and updated."

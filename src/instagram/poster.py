@@ -35,6 +35,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 _DEFAULT_API_VERSION = "v25.0"
+_RETRY_9004_WAIT = 20  # seconds before retrying a child container after error 9004
 
 
 def _base_url() -> str:
@@ -55,14 +56,29 @@ def _credentials() -> tuple[str, str]:
 
 def _create_container(base: str, account_id: str, token: str, **fields) -> str:
     """POST /<IG_ID>/media and return the new container id."""
-    resp = requests.post(
-        f"{base}/{account_id}/media",
-        data={**fields, "access_token": token},
-        timeout=30,
-    )
-    if not resp.ok:
+    for attempt in (1, 2):
+        resp = requests.post(
+            f"{base}/{account_id}/media",
+            data={**fields, "access_token": token},
+            timeout=30,
+        )
+        if resp.ok:
+            return resp.json()["id"]
+        # 9004 = "media could not be fetched": the image URL wasn't live yet
+        # (e.g. GitHub Pages lag). Retry once after a short wait.
+        if attempt == 1 and _error_code(resp) == 9004:
+            print(f"  ⏳ Instagram couldn't fetch the image (9004); retrying in {_RETRY_9004_WAIT}s")
+            time.sleep(_RETRY_9004_WAIT)
+            continue
         raise RuntimeError(f"media container error {resp.status_code}: {resp.text}")
-    return resp.json()["id"]
+    raise AssertionError("unreachable")
+
+
+def _error_code(resp) -> int | None:
+    try:
+        return int(resp.json().get("error", {}).get("code"))
+    except (ValueError, TypeError, AttributeError):
+        return None
 
 
 def _wait_for_container(
