@@ -33,7 +33,12 @@ jobs:
       contents: write   # archive issues and Instagram images are committed back to the branch
 
     steps:
+      # The archive/IG-image commit below is pushed with the ARCHIVE_DEPLOY_KEY deploy key: main is protected by the
+      # main-protection ruleset and that key is its only bypass for pushes (GITHUB_TOKEN cannot be a repo-level bypass
+      # actor). If the secret is unset, checkout falls back to GITHUB_TOKEN and the push is refused by the ruleset.
       - uses: actions/checkout@v4
+        with:
+          ssh-key: ${{ secrets.ARCHIVE_DEPLOY_KEY }}
 
       - uses: actions/setup-python@v5
         with:
