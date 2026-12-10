@@ -22,3 +22,8 @@ ENRICHER_MODEL = "gemini-2.5-flash-lite"
 # thinking budget truncated the curated JSON on 2026-10-18. Cap it.
 CURATION_THINKING_BUDGET = 2048
 CURATION_MAX_OUTPUT_TOKENS = 32768
+
+# Where the site and Instagram images live (repo moved to aurelius-enterprises, 2026-12-10).
+GITHUB_REPO = "aurelius-enterprises/improv-nyc-aggregator"
+SITE_URL = "https://aurelius-enterprises.github.io/improv-nyc-aggregator"
+IG_IMAGE_REPO = GITHUB_REPO  # images are served from raw.githubusercontent.com/<repo>/<branch>/...

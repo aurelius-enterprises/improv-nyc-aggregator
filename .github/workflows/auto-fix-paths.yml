@@ -1,0 +1,35 @@
+# Hard gate for automatic fix PRs (plan "Hard gate against self-modification"). A PR labelled `auto-fix` (or with a
+# commit by "Helper Eng Loop") fails this check if it touches a path in ops/eng/protected.txt, changes a DB migration,
+# or carries a say-so quote in its body (a say-so never counts for auto-fix PRs). Other PRs pass at once.
+# pull_request_target: the workflow, the gate script and the path list all come from the base branch, so a PR cannot
+# loosen the check it is judged by. Nothing from the PR is checked out or run; only the GitHub API is read.
+# For auto-fix PRs the check also needs the commit status `eng-merge/approved` on the head SHA, created by a login in
+# ops/eng/merge_approvers.txt (James's gh, posted by eng-merge after its gate and CI passed); the App has no statuses
+# permission, so it cannot merge its own PR. eng-merge then re-runs this workflow so the check turns green.
+# Make `auto-fix-paths` a required check on main.
+name: auto-fix-paths
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, labeled, unlabeled, edited]
+permissions:
+  contents: read
+  pull-requests: read
+  statuses: read
+concurrency:
+  group: auto-fix-paths-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  auto-fix-paths:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}  # main tip: trusted, and has the gate even when the PR branched before it existed
+          sparse-checkout: ops/eng
+          persist-credentials: false
+      - name: Gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: python3 -I ops/eng/autofix_gate.py check "$GITHUB_REPOSITORY" "$PR"

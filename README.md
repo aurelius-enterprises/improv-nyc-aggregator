@@ -2,7 +2,7 @@
 
 An agentic newsletter that curates the best live improv and sketch comedy in New York City each week.
 
-**Live site:** https://james-wall.github.io/improv-nyc-aggregator
+**Live site:** https://aurelius-enterprises.github.io/improv-nyc-aggregator
 **Newsletter signup:** on the site, powered by Buttondown
 **Instagram:** [@ourscenenyc](https://instagram.com/ourscenenyc)
 
