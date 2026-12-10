@@ -34,6 +34,7 @@ jobs:
         run: |
           # Capture the new token via stdout; diagnostics go to stderr (kept out of the var).
           NEW_TOKEN="$(python scripts/refresh_instagram_token.py)"
+          echo "::add-mask::$NEW_TOKEN"
           if [ -z "$NEW_TOKEN" ]; then
             echo "Refresh produced no token — see the step logs above."
             exit 1

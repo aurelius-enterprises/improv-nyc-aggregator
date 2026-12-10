@@ -76,5 +76,8 @@ def collect_and_record(media_id: str, out_dir: str | None = None) -> dict | None
                 f.write(line + "\n")
         return data
     except Exception as e:  # insights are best-effort
-        print(f"  ⚠️  Instagram insights skipped: {e}")
+        # Never print the exception text: requests errors embed the URL with ?access_token=.
+        status = getattr(getattr(e, "response", None), "status_code", None)
+        extra = f" (HTTP {status})" if isinstance(e, requests.HTTPError) and status else ""
+        print(f"  ⚠️  Instagram insights skipped: {type(e).__name__}{extra}")
         return None

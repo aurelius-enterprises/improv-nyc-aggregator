@@ -37,13 +37,13 @@ def main() -> None:
     data = resp.json()
     new_token = data.get("access_token")
     if not new_token:
-        print(f"No access_token in refresh response: {data}", file=sys.stderr)
+        print(f"No access_token in refresh response (keys: {sorted(data.keys())})", file=sys.stderr)
         sys.exit(1)
 
     try:
         days = int(data["expires_in"]) // 86400
     except (KeyError, TypeError, ValueError):
-        print(f"No usable expires_in in refresh response: {data}", file=sys.stderr)
+        print(f"No usable expires_in in refresh response (keys: {sorted(data.keys())})", file=sys.stderr)
         sys.exit(1)
     if days < MIN_DAYS_LEFT:
         print(

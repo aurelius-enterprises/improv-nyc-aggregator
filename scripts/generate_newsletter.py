@@ -615,7 +615,7 @@ def _wait_for_all_urls(urls: list[str], total_timeout: int = 300, interval: int 
     deadline = time.time() + total_timeout
     for url in urls:
         remaining = max(int(deadline - time.time()), 0)
-        if not _wait_for_url(url, timeout=remaining, interval=interval):
+        if not _wait_for_url(url, timeout=max(remaining, 1), interval=interval):
             print(f"  ⚠️  Not reachable within the wait budget: {url}")
             return False
     return True
@@ -664,8 +664,11 @@ def post_instagram_from_state(dry_run: bool = False) -> None:
 
     if not dry_run:
         # Best-effort numbers; never fails the run.
-        from src.instagram.insights import collect_and_record
-        collect_and_record(media_id)
+        try:
+            from src.instagram.insights import collect_and_record
+            collect_and_record(media_id)
+        except Exception as e:
+            print(f"  ⚠️  Instagram insights skipped: {type(e).__name__}")
 
 
 def main(future_days: int = 7, send: bool = False, draft: bool = False,

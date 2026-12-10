@@ -155,3 +155,50 @@ def test_test_mode_dry_run_never_publishes(ig_env, monkeypatch, tmp_path):
     gn.post_instagram_from_state(dry_run=True)
     assert posts and not any(u.endswith("/media_publish") for u in posts)
     assert not called
+
+
+def test_refresh_missing_expiry_does_not_print_token(monkeypatch, capsys):
+    monkeypatch.setenv("INSTAGRAM_ACCESS_TOKEN", "old")
+    monkeypatch.setattr(refresh.requests, "get", lambda *a, **k: R({"access_token": "SECRETNEW"}))
+    with pytest.raises(SystemExit):
+        refresh.main()
+    cap = capsys.readouterr()
+    assert "SECRETNEW" not in cap.out + cap.err
+    assert "access_token" in cap.err
+
+
+def test_insights_failure_output_has_no_token(ig_env, monkeypatch, tmp_path, capsys):
+    def boom(*a, **k):
+        raise requests.ConnectionError("https://graph.instagram.com/x?access_token=SECRETTOK")
+
+    monkeypatch.setattr(insights.requests, "get", boom)
+    assert insights.collect_and_record("m1", out_dir=str(tmp_path)) is None
+    cap = capsys.readouterr()
+    assert "SECRETTOK" not in cap.out + cap.err
+    assert "ConnectionError" in cap.out
+
+
+def test_post_publish_import_failure_is_non_fatal(monkeypatch, tmp_path):
+    state = tmp_path / "state.json"
+    state.write_text(json.dumps({"week_slug": "w", "slide_filenames": ["a.png"], "caption": "c"}))
+    monkeypatch.setenv("INSTAGRAM_ACCESS_TOKEN", "T")
+    monkeypatch.setenv("INSTAGRAM_ACCOUNT_ID", "1")
+    monkeypatch.setattr(gn, "CAROUSEL_STATE_FILE", str(state))
+    monkeypatch.setattr(gn, "_wait_for_all_urls", lambda urls: True)
+    monkeypatch.setattr(poster, "post_carousel", lambda **k: "m1")
+
+    def bad(*a, **k):
+        raise RuntimeError("boom")
+
+    monkeypatch.setattr(insights, "collect_and_record", bad)
+    gn.post_instagram_from_state()  # must not raise
+    monkeypatch.setitem(sys.modules, "src.instagram.insights", None)  # import failure
+    gn.post_instagram_from_state()
+
+
+def test_wait_for_all_urls_checks_once_after_budget_spent(monkeypatch):
+    timeouts = []
+    monkeypatch.setattr(gn, "_wait_for_url",
+                        lambda u, timeout=0, interval=0: timeouts.append(timeout) or True)
+    assert gn._wait_for_all_urls(["a", "b"], total_timeout=0)
+    assert timeouts == [1, 1]
