@@ -1,12 +1,10 @@
 name: Weekly Newsletter
 
 on:
-  # PAUSED 2026-10-21 by James: the scrapers look broken and recent issues were not right.
-  # No automatic send or Instagram post until the pipeline is verified; restore the block below to resume.
-  # schedule:
-  #   # 5 PM EDT = 9 PM UTC (Sunday)
-  #   # During EST (Nov-Mar) this fires at 4 PM ET instead — close enough for a newsletter
-  #   - cron: '0 21 * * 0'
+  # Turned back on by James 2026-12-10: Monday sends cover Mon-Sun of that week.
+  # 12:00 UTC = 7 AM EST / 8 AM EDT. A schedule run behaves as mode=send, from_today=true.
+  schedule:
+    - cron: '0 12 * * 1'
   workflow_dispatch:
     inputs:
       mode:
@@ -31,6 +29,10 @@ jobs:
     timeout-minutes: 45
     permissions:
       contents: write   # archive issues and Instagram images are committed back to the branch
+    env:
+      # Scheduled runs have no inputs: they run as send + from_today. Manual dispatch keeps its inputs.
+      MODE: ${{ github.event_name == 'schedule' && 'send' || github.event.inputs.mode }}
+      FROM_TODAY_INPUT: ${{ github.event_name == 'schedule' && 'true' || github.event.inputs.from_today }}
 
     steps:
       # The archive/IG-image commit below is pushed with the ARCHIVE_DEPLOY_KEY deploy key: main is protected by the
@@ -53,12 +55,12 @@ jobs:
       # 1) Scrape, curate, (optionally) email, and generate the carousel images.
       #    Image GENERATION only — posting happens after the images are pushed.
       - name: Generate newsletter (+ carousel images)
-        if: github.event.inputs.mode != 'cleanup'
+        if: env.MODE != 'cleanup'
         run: |
-          FROM_TODAY=$( [ "${{ github.event.inputs.from_today }}" = "true" ] && echo "--from-today" || echo "" )
-          if [ "${{ github.event.inputs.mode }}" = "draft" ]; then
+          FROM_TODAY=$( [ "$FROM_TODAY_INPUT" = "true" ] && echo "--from-today" || echo "" )
+          if [ "$MODE" = "draft" ]; then
             python scripts/generate_newsletter.py --send --draft
-          elif [ "${{ github.event.inputs.mode }}" = "test" ] || [ "${{ github.event.inputs.mode }}" = "instagram" ]; then
+          elif [ "$MODE" = "test" ] || [ "$MODE" = "instagram" ]; then
             python scripts/generate_newsletter.py --instagram --no-tags $FROM_TODAY
           else
             python scripts/generate_newsletter.py --send --instagram $FROM_TODAY
@@ -70,7 +72,7 @@ jobs:
       # 2) Commit + push archive and carousel images to the CURRENT branch BEFORE posting,
       #    so the raw.githubusercontent.com URLs Instagram fetches actually resolve.
       - name: Commit & push archive + carousel images
-        if: github.event_name == 'schedule' || github.event.inputs.mode == 'send' || github.event.inputs.mode == 'instagram' || github.event.inputs.mode == 'test'
+        if: env.MODE == 'send' || env.MODE == 'instagram' || env.MODE == 'test'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -87,7 +89,7 @@ jobs:
       #     URLs point at the copies we just pushed (main on schedule, the feature
       #     branch on a manual dispatch).
       - name: Post carousel to Instagram
-        if: github.event_name == 'schedule' || github.event.inputs.mode == 'send' || github.event.inputs.mode == 'instagram'
+        if: env.MODE == 'send' || env.MODE == 'instagram'
         run: python scripts/generate_newsletter.py --post-instagram
         env:
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
@@ -96,7 +98,7 @@ jobs:
 
       # 3b) Test run: validate the whole posting chain WITHOUT publishing.
       - name: Instagram carousel DRY-RUN (test mode)
-        if: github.event.inputs.mode == 'test'
+        if: env.MODE == 'test'
         run: python scripts/generate_newsletter.py --post-instagram --dry-run
         env:
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
@@ -105,7 +107,7 @@ jobs:
 
       # 4) Cleanup: delete the most recently posted carousel from Instagram.
       - name: Delete last carousel (cleanup mode)
-        if: github.event.inputs.mode == 'cleanup'
+        if: env.MODE == 'cleanup'
         run: python scripts/delete_last_carousel.py
         env:
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}

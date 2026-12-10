@@ -7,8 +7,8 @@ Usage:
     python scripts/generate_newsletter.py --send       # send via email
     python scripts/generate_newsletter.py dev          # shorter scrape window
 
-The newsletter window starts *tomorrow* (so a Sunday-evening send leads
-with Monday) and runs for ``future_days`` days from there.
+The newsletter window starts *tomorrow* by default, or today with --from-today
+(the Monday-morning send: Mon..Sun), and runs for ``future_days`` days from there.
 """
 
 import sys
@@ -100,6 +100,23 @@ def apply_gate(report: dict, send: bool, draft: bool, instagram: bool):
     return True, True, False, True
 
 
+def _blocked_venue_fallback(name, result, start_date, future_days, cfg=None) -> list:
+    """For a known_blocked venue with 0 events or an error, use the VM-filled cache (window only).
+
+    LAST_SCRAPE is left untouched so the health gate still reports the venue as degraded.
+    """
+    events, error, _ = result
+    if events and not error:
+        return []
+    from scripts.health_check import load_config
+    from src.venue_cache import fetch_cached_events
+    cfg = cfg if cfg is not None else load_config()
+    if name.lower() not in {v.lower() for v in cfg.get("known_blocked", [])}:
+        return []
+    end_date = start_date + timedelta(days=future_days - 1)
+    return fetch_cached_events(name, start_date, end_date, label=name)
+
+
 def scrape_all(future_days: int, start_date):
     """Run all scrapers and return events filtered to >= start_date."""
     LAST_SCRAPE.clear()
@@ -130,6 +147,7 @@ def scrape_all(future_days: int, start_date):
         except Exception as e:
             LAST_SCRAPE[name] = (None, f"{type(e).__name__}: {e}", getattr(scraper, "dropped_far", 0))
             print(f"  ❌ {name} failed: {e}")
+        all_events.extend(_blocked_venue_fallback(name, LAST_SCRAPE[name], start_date, future_days))
 
     # Drop events before start_date (i.e., today)
     all_events = [
