@@ -1,67 +1,7 @@
 {
  "venue": "UCB",
- "fetched_at": "2026-12-10T20:46:04.604573+00:00",
+ "fetched_at": "2026-12-11T10:51:39.745160+00:00",
  "events": [
-  {
-   "title": "Rumpleteaser Musical Improv",
-   "venue": "UCB NY - 14TH ST. Mainstage",
-   "start_time": "2026-12-10T19:00:00",
-   "description": "Every show we get a suggestion and create a brand new musical on the spot, from the dance to the music to the lyrics! Rumpleteaser is a musical improv team that has been performing at UCB and across the country…",
-   "url": "https://ucbcomedy.com/show/rumpleteaser-musical-improv-892317/",
-   "source": "ucb",
-   "time_known": true,
-   "is_class_show": false,
-   "show_format": null,
-   "price": null
-  },
-  {
-   "title": "Nice Girls Open Mic",
-   "venue": "UCB NY - 14TH ST. Upstairs",
-   "start_time": "2026-12-10T19:30:00",
-   "description": "Bucket style mic! Drop your name in for an opportunity to get 3 minutes at the mic. Show fills up fast so come at 7:15pm to get a sign up slip. UCB Standup teachers Natasha Vaynblat, Mary Cella, and Kenice Mobley host this…",
-   "url": "https://ucbcomedy.com/show/nice-girls-open-mic-884209/",
-   "source": "ucb",
-   "time_known": true,
-   "is_class_show": false,
-   "show_format": "open_mic",
-   "price": null
-  },
-  {
-   "title": "Poxxa Ponnyou’s Christmas Variety Spectacular",
-   "venue": "UCB NY - 14TH ST. Mainstage",
-   "start_time": "2026-12-10T20:30:00",
-   "description": "Poxxa Ponnyou, the world's hottest goblin, is throwing a wholesome old-fashioned Christmas variety show, and IT’S GONNA WORK, OK?!!   Everybody’s favorite green-skinned horror host, Poxxa Ponnyou, sets out to make the perfect old-fashioned holiday variety show, inspired by the…",
-   "url": "https://ucbcomedy.com/show/poxxa-ponnyous-christmas-variety-spectacular-892207/",
-   "source": "ucb",
-   "time_known": true,
-   "is_class_show": false,
-   "show_format": null,
-   "price": null
-  },
-  {
-   "title": "Kaleidoscope",
-   "venue": "UCB NY - 14TH ST. Upstairs",
-   "start_time": "2026-12-10T21:00:00",
-   "description": "Three brand new teams perform improv sets based on stories from a guest monologist.   Kaleidoscope is a long running mashup improv show featuring a guest monologist. Two team captains and your host will invite their friends and favorite improvisers…",
-   "url": "https://ucbcomedy.com/show/kaleidoscope-903179/",
-   "source": "ucb",
-   "time_known": true,
-   "is_class_show": false,
-   "show_format": null,
-   "price": null
-  },
-  {
-   "title": "Cage Match: Corner Bitchstro (16-0) vs Flight Risk",
-   "venue": "UCB NY - 14TH ST. Mainstage",
-   "start_time": "2026-12-10T22:00:00",
-   "description": "Two Improv Teams Fight for the Future!   The World’s Most Dangerous Improv Show! In the year 2121, the World Government has outlawed LONG-FORM IMPROV. The very thing that will be the weapon for their downfall. Led by Chuck Cuckley…",
-   "url": "https://ucbcomedy.com/show/cage-match-corner-bitchstro-16-0-vs-flight-risk-873968/",
-   "source": "ucb",
-   "time_known": true,
-   "is_class_show": false,
-   "show_format": null,
-   "price": null
-  },
   {
    "title": "ASSSSCAT NY",
    "venue": "UCB NY - 14TH ST. Mainstage",
