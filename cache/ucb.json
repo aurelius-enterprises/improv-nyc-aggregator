@@ -1,19 +1,7 @@
 {
  "venue": "UCB",
- "fetched_at": "2026-12-11T10:51:39.745160+00:00",
+ "fetched_at": "2026-12-12T10:53:43.531986+00:00",
  "events": [
-  {
-   "title": "ASSSSCAT NY",
-   "venue": "UCB NY - 14TH ST. Mainstage",
-   "start_time": "2026-12-11T19:00:00",
-   "description": "ASSSSCAT is UCB’s signature improv show that has played to critical acclaim and sold out audiences across the country. What is ASSSSCAT?   It starts with a group of improv comedians from film & TV taking the stage with a special…",
-   "url": "https://ucbcomedy.com/show/asssscat-ny-861416/",
-   "source": "ucb",
-   "time_known": true,
-   "is_class_show": false,
-   "show_format": null,
-   "price": null
-  },
   {
    "title": "ASSSSKETCH NY",
    "venue": "UCB NY - 14TH ST. Mainstage",
@@ -356,6 +344,30 @@
    "start_time": "2026-12-22T19:00:00",
    "description": "Your one-stop shop to see UCB’s house improv ensembles perform every Tuesday!  Harold Night is UCB’s long-running weekly improv show featuring homegrown teams at the top of their game performing, you guessed it, The Harold. Join us for a special…",
    "url": "https://ucbcomedy.com/show/the-longest-harold-night-of-the-year-874119/",
+   "source": "ucb",
+   "time_known": true,
+   "is_class_show": false,
+   "show_format": null,
+   "price": null
+  },
+  {
+   "title": "Duchovny",
+   "venue": "UCB NY - 14TH ST. Mainstage",
+   "start_time": "2026-12-26T19:00:00",
+   "description": "NYC’s funniest improv show brought to you by a group of top-tier psychopaths.   Have you ever had an encounter with a ghost? An alien? A kid you were babysitting who is maybe just spoiled BUT PERHAPS WAS ACTUALLY POSSESSED?!…",
+   "url": "https://ucbcomedy.com/show/duchovny-900635/",
+   "source": "ucb",
+   "time_known": true,
+   "is_class_show": false,
+   "show_format": null,
+   "price": null
+  },
+  {
+   "title": "ASSSSCAT NY",
+   "venue": "UCB NY - 14TH ST. Mainstage",
+   "start_time": "2026-12-26T21:00:00",
+   "description": "ASSSSCAT is UCB’s signature improv show that has played to critical acclaim and sold out audiences across the country. What is ASSSSCAT?   It starts with a group of improv comedians from film & TV taking the stage with a special…",
+   "url": "https://ucbcomedy.com/show/asssscat-ny-852279/",
    "source": "ucb",
    "time_known": true,
    "is_class_show": false,
