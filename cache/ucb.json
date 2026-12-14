@@ -1,55 +1,7 @@
 {
  "venue": "UCB",
- "fetched_at": "2026-12-13T10:55:39.289994+00:00",
+ "fetched_at": "2026-12-14T10:51:35.309779+00:00",
  "events": [
-  {
-   "title": "*SEASON PREMIERE* UCB LAUNCH PAD: Improv ft. Blumpkin & Stink & Barbara",
-   "venue": "UCB NY - 14TH ST. Mainstage",
-   "start_time": "2026-12-13T17:30:00",
-   "description": "Ready for liftoff! UCB Launch Pad: Improv features six of NYC’s funniest indie improv teams bringing their own brand of comedy to the UCB Mainstage. Come see the next generation of improv talent do their thing! Featuring: Blumpkin & Stink…",
-   "url": "https://ucbcomedy.com/show/season-premiere-ucb-launch-pad-improv-ft-blumpkin-stink-barbara-878221/",
-   "source": "ucb",
-   "time_known": true,
-   "is_class_show": false,
-   "show_format": null,
-   "price": null
-  },
-  {
-   "title": "*SEASON PREMIERE* UCB LAUNCH PAD: Improv ft. Siblings & Ms. Coach & Sleeve",
-   "venue": "UCB NY - 14TH ST. Mainstage",
-   "start_time": "2026-12-13T19:00:00",
-   "description": "Ready for liftoff! UCB Launch Pad: Improv features six of NYC’s funniest indie improv teams bringing their own brand of comedy to the UCB Mainstage. Come see the next generation of improv talent do their thing! Featuring: Siblings & Ms.…",
-   "url": "https://ucbcomedy.com/show/season-premiere-ucb-launch-pad-improv-ft-siblings-ms-coach-sleeve-878299/",
-   "source": "ucb",
-   "time_known": true,
-   "is_class_show": false,
-   "show_format": null,
-   "price": null
-  },
-  {
-   "title": "Improvised The Office",
-   "venue": "UCB NY - 14TH ST. Mainstage",
-   "start_time": "2026-12-13T20:30:00",
-   "description": "A new episode of “The Office” that is completely improvised based on what you the audience wants to see! Calling all fans of The Office and all members of \"Michael Scott's Dunder Mifflin Scranton Meredith Palmer Memorial Celebrity Rabies Awareness…",
-   "url": "https://ucbcomedy.com/show/improvised-the-office-903159/",
-   "source": "ucb",
-   "time_known": true,
-   "is_class_show": false,
-   "show_format": null,
-   "price": null
-  },
-  {
-   "title": "BYOT",
-   "venue": "UCB NY - 14TH ST. Upstairs",
-   "start_time": "2026-12-13T21:00:00",
-   "description": "An inclusive mic for all comedic formats and all comedic performers! Hosted by Blumpkin (Zachary Clark, Jacqueline Blizzard, Evie Barenberg, Luke Maynus, Charlie Berger, Journee Nia Brown, Vincent Biello, Macy Mcgrail, Dean Blizzard, Bini Yamin, Melia Hagino)   BYOT (“Bring…",
-   "url": "https://ucbcomedy.com/show/byot-884185/",
-   "source": "ucb",
-   "time_known": true,
-   "is_class_show": false,
-   "show_format": null,
-   "price": null
-  },
   {
    "title": "MAUDE NIGHT: Mom’s World & Reunion Tour",
    "venue": "UCB NY - 14TH ST. Mainstage",
@@ -368,6 +320,18 @@
    "start_time": "2026-12-27T21:00:00",
    "description": "An inclusive mic for all comedic formats and all comedic performers! Hosted by Blumpkin (Zachary Clark, Jacqueline Blizzard, Evie Barenberg, Luke Maynus, Charlie Berger, Journee Nia Brown, Vincent Biello, Macy Mcgrail, Dean Blizzard, Bini Yamin, Melia Hagino)   BYOT (“Bring…",
    "url": "https://ucbcomedy.com/show/byot-884194/",
+   "source": "ucb",
+   "time_known": true,
+   "is_class_show": false,
+   "show_format": null,
+   "price": null
+  },
+  {
+   "title": "Gravid Water",
+   "venue": "UCB NY - 14TH ST. Mainstage",
+   "start_time": "2026-12-28T19:00:00",
+   "description": "Gravid Water is a theater/improv mash-up featuring the biggest names in comedy, theater, TV, and film.   Gravid Water is a theatrical-comedy experiment where actors are given real scenes from real plays that they prepare as they would for a…",
+   "url": "https://ucbcomedy.com/show/gravid-water-892405/",
    "source": "ucb",
    "time_known": true,
    "is_class_show": false,
