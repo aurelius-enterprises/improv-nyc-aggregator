@@ -1,43 +1,7 @@
 {
  "venue": "UCB",
- "fetched_at": "2026-12-16T10:50:39.454640+00:00",
+ "fetched_at": "2026-12-17T10:50:49.096290+00:00",
  "events": [
-  {
-   "title": "*BEST-OF* BETTY NIGHT",
-   "venue": "UCB NY - 14TH ST. Mainstage",
-   "start_time": "2026-12-16T19:00:00",
-   "description": "Come see the SEASON FINALE of the twisted geniuses of UCB’s character house team! Betty Night showcases brand-new solo characters every month by a team of UCB’s finest writer/performers. Featuring: Ryan Beggs, Devin Bockrath, Langston Darby, Eric Greenbaum, Joe Harrington,…",
-   "url": "https://ucbcomedy.com/show/best-of-betty-night-824237/",
-   "source": "ucb",
-   "time_known": true,
-   "is_class_show": false,
-   "show_format": null,
-   "price": null
-  },
-  {
-   "title": "ASSSSCAT NY",
-   "venue": "UCB NY - 14TH ST. Mainstage",
-   "start_time": "2026-12-16T20:30:00",
-   "description": "ASSSSCAT is UCB’s signature improv show that has played to critical acclaim and sold out audiences across the country. What is ASSSSCAT?   It starts with a group of improv comedians from film & TV taking the stage with a special…",
-   "url": "https://ucbcomedy.com/show/asssscat-ny-896959/",
-   "source": "ucb",
-   "time_known": true,
-   "is_class_show": false,
-   "show_format": null,
-   "price": null
-  },
-  {
-   "title": "Hot Gossip Comedy Show",
-   "venue": "UCB NY - 14TH ST. Upstairs",
-   "start_time": "2026-12-16T21:00:00",
-   "description": "Comedian Jonathan van Halem (Clickhole) pauses his perpetual gab sesh to host the best stand-up show in New York City. Hot Gossip is a monthly show, and has been featured in the New York Times, Brooklyn Magazine, The Skint, Nonsense,…",
-   "url": "https://ucbcomedy.com/show/hot-gossip-comedy-show-755930/",
-   "source": "ucb",
-   "time_known": true,
-   "is_class_show": false,
-   "show_format": null,
-   "price": null
-  },
   {
    "title": "NUNS/SLUTS/CUNTS – IMPROV WITHOUT MEN",
    "venue": "UCB NY - 14TH ST. Mainstage",
