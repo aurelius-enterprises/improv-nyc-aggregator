@@ -1,43 +1,7 @@
 {
  "venue": "UCB",
- "fetched_at": "2026-12-18T10:53:35.460795+00:00",
+ "fetched_at": "2026-12-19T10:51:42.360475+00:00",
  "events": [
-  {
-   "title": "Characters Welcome",
-   "venue": "UCB NY - 14TH ST. Mainstage",
-   "start_time": "2026-12-18T19:00:00",
-   "description": "The best damn character show on the planet!   Eric Feurer, Michael Hartney, Sarah Smallwood Parsons, and Justin Tyler host New York’s best and brightest writer/performers with a new crop of hilarious original characters and impressions every month. Fourteen years, 400K followers, and…",
-   "url": "https://ucbcomedy.com/show/characters-welcome-864149/",
-   "source": "ucb",
-   "time_known": true,
-   "is_class_show": false,
-   "show_format": null,
-   "price": null
-  },
-  {
-   "title": "Alex and Josh Make You Think",
-   "venue": "UCB NY - 14TH ST. Upstairs",
-   "start_time": "2026-12-18T20:00:00",
-   "description": "Alex and Josh do improv based on something you've been thinking a lot about. It's time.....to make you think. Alex and Josh (along with some of their funniest friends) invite you to a night of fun but also deep thought.…",
-   "url": "https://ucbcomedy.com/show/alex-and-josh-make-you-think-921973/",
-   "source": "ucb",
-   "time_known": true,
-   "is_class_show": false,
-   "show_format": null,
-   "price": null
-  },
-  {
-   "title": "ASSSSCAT NY",
-   "venue": "UCB NY - 14TH ST. Mainstage",
-   "start_time": "2026-12-18T21:00:00",
-   "description": "ASSSSCAT is UCB’s signature improv show that has played to critical acclaim and sold out audiences across the country. What is ASSSSCAT?   It starts with a group of improv comedians from film & TV taking the stage with a special…",
-   "url": "https://ucbcomedy.com/show/asssscat-ny-852247/",
-   "source": "ucb",
-   "time_known": true,
-   "is_class_show": false,
-   "show_format": null,
-   "price": null
-  },
   {
    "title": "What the Hell? An Incredible Improv Show",
    "venue": "UCB NY - 14TH ST. Mainstage",
@@ -320,6 +284,30 @@
    "start_time": "2026-12-30T20:30:00",
    "description": "ASSSSCAT is UCB's signature improv show, playing to critical acclaim and sold-out audiences across the country. Asssscat 1865 brings an all-Black ensemble to one of the longest-running improv shows in the world What is ASSSSCAT? It starts with a group of…",
    "url": "https://ucbcomedy.com/show/asssscat-1865-ny-899450/",
+   "source": "ucb",
+   "time_known": true,
+   "is_class_show": false,
+   "show_format": null,
+   "price": null
+  },
+  {
+   "title": "The Prophecy",
+   "venue": "UCB NY - 14TH ST. Mainstage",
+   "start_time": "2027-01-02T19:00:00",
+   "description": "UCB comedy powerhouse, The Prophecy, does an hour of improv based on your futures. Come watch the long-running, critically-acclaimed UCB improv team, The Prophecy, do an hour of improv based on your futures. Will the trip be a disaster? Will…",
+   "url": "https://ucbcomedy.com/show/the-prophecy-920753/",
+   "source": "ucb",
+   "time_known": true,
+   "is_class_show": false,
+   "show_format": null,
+   "price": null
+  },
+  {
+   "title": "ASSSSCAT NY",
+   "venue": "UCB NY - 14TH ST. Mainstage",
+   "start_time": "2027-01-02T21:00:00",
+   "description": "ASSSSCAT is UCB’s signature improv show that has played to critical acclaim and sold out audiences across the country. What is ASSSSCAT?   It starts with a group of improv comedians from film & TV taking the stage with a special…",
+   "url": "https://ucbcomedy.com/show/asssscat-ny-852291/",
    "source": "ucb",
    "time_known": true,
    "is_class_show": false,
