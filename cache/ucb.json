@@ -1,43 +1,7 @@
 {
  "venue": "UCB",
- "fetched_at": "2026-12-19T10:51:42.360475+00:00",
+ "fetched_at": "2026-12-20T10:52:39.325293+00:00",
  "events": [
-  {
-   "title": "What the Hell? An Incredible Improv Show",
-   "venue": "UCB NY - 14TH ST. Mainstage",
-   "start_time": "2026-12-19T19:00:00",
-   "description": "An incredible improv show with the most incredible improvisers in NYC. What the Hell? An Incredible Improv Show brings together NYC’s best improvisers for an unscripted evening of comedy inspired by your stories. WTH showcases a brand new cast each…",
-   "url": "https://ucbcomedy.com/show/what-the-hell-an-incredible-improv-show-864163/",
-   "source": "ucb",
-   "time_known": true,
-   "is_class_show": false,
-   "show_format": null,
-   "price": null
-  },
-  {
-   "title": "Jester’s Laboratory",
-   "venue": "UCB NY - 14TH ST. Upstairs",
-   "start_time": "2026-12-19T20:00:00",
-   "description": "The Jester (Iheanyichi Inyama) hosts a night of mad science experiments: new jokes, improv, and more untested material that might EXPLODE!   Maude Night writer Iheanyichi Inyama tests out new stand-up material, then does longform improv with funny friends. Come…",
-   "url": "https://ucbcomedy.com/show/jesters-laboratory-920463/",
-   "source": "ucb",
-   "time_known": true,
-   "is_class_show": false,
-   "show_format": null,
-   "price": null
-  },
-  {
-   "title": "ASSSSCAT NY",
-   "venue": "UCB NY - 14TH ST. Mainstage",
-   "start_time": "2026-12-19T21:00:00",
-   "description": "ASSSSCAT is UCB’s signature improv show that has played to critical acclaim and sold out audiences across the country. What is ASSSSCAT?   It starts with a group of improv comedians from film & TV taking the stage with a special…",
-   "url": "https://ucbcomedy.com/show/asssscat-ny-852267/",
-   "source": "ucb",
-   "time_known": true,
-   "is_class_show": false,
-   "show_format": null,
-   "price": null
-  },
   {
    "title": "Lloyd Night: Cruise Control & WET",
    "venue": "UCB NY - 14TH ST. Mainstage",
@@ -308,6 +272,18 @@
    "start_time": "2027-01-02T21:00:00",
    "description": "ASSSSCAT is UCB’s signature improv show that has played to critical acclaim and sold out audiences across the country. What is ASSSSCAT?   It starts with a group of improv comedians from film & TV taking the stage with a special…",
    "url": "https://ucbcomedy.com/show/asssscat-ny-852291/",
+   "source": "ucb",
+   "time_known": true,
+   "is_class_show": false,
+   "show_format": null,
+   "price": null
+  },
+  {
+   "title": "UCB Launch Pad: Improv ft. Sleeve & Blumpkin & Ms. Coach",
+   "venue": "UCB NY - 14TH ST. Mainstage",
+   "start_time": "2027-01-03T17:30:00",
+   "description": "Ready for liftoff! UCB Launch Pad: Improv features six of NYC’s funniest indie improv teams bringing their own brand of comedy to the UCB Mainstage. Come see the next generation of improv talent do their thing!   Featuring: Sleeve &…",
+   "url": "https://ucbcomedy.com/show/ucb-launch-pad-improv-ft-sleeve-blumpkin-ms-coach-901046/",
    "source": "ucb",
    "time_known": true,
    "is_class_show": false,
