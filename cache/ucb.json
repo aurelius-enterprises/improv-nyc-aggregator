@@ -1,55 +1,7 @@
 {
  "venue": "UCB",
- "fetched_at": "2026-12-20T10:52:39.325293+00:00",
+ "fetched_at": "2026-12-21T10:53:39.314238+00:00",
  "events": [
-  {
-   "title": "Lloyd Night: Cruise Control & WET",
-   "venue": "UCB NY - 14TH ST. Mainstage",
-   "start_time": "2026-12-20T17:30:00",
-   "description": "Your one-stop shop to see UCB’s house improv ensembles perform every other Sunday! Lloyd Night is UCB’s bi-weekly improv show featuring homegrown teams at the top of their game performing The Harold.   Featuring: Cruise Control & WET   —-…",
-   "url": "https://ucbcomedy.com/show/lloyd-night-cruise-control-wet-829364/",
-   "source": "ucb",
-   "time_known": true,
-   "is_class_show": false,
-   "show_format": null,
-   "price": null
-  },
-  {
-   "title": "Gag Reflex",
-   "venue": "UCB NY - 14TH ST. Mainstage",
-   "start_time": "2026-12-20T19:00:00",
-   "description": "Gag Reflex will do some classic, stupid, bloody sketch and some more classic, stupid, (non-bloody) (maybe!) longform improv. 🙂   Amita Rao (Adults) and Chelsea Matkins (Minimum Wage) of Gag Reflex will do an hour-long show, featuring around 40 min…",
-   "url": "https://ucbcomedy.com/show/gag-reflex-896926/",
-   "source": "ucb",
-   "time_known": true,
-   "is_class_show": false,
-   "show_format": null,
-   "price": null
-  },
-  {
-   "title": "The Telephone Show",
-   "venue": "UCB NY - 14TH ST. Upstairs",
-   "start_time": "2026-12-20T20:00:00",
-   "description": "Improv teams formed by the power of telecommunication!   Fu Goto and Patrick Keene have picked up their dang phones and dialed up three amazing New York City improvisers, who have then each made a call to an improviser whose…",
-   "url": "https://ucbcomedy.com/show/the-telephone-show-893361/",
-   "source": "ucb",
-   "time_known": true,
-   "is_class_show": false,
-   "show_format": null,
-   "price": null
-  },
-  {
-   "title": "Monster of the Week",
-   "venue": "UCB NY - 14TH ST. Mainstage",
-   "start_time": "2026-12-20T20:30:00",
-   "description": "A completely improvised episode of your favorite supernatural teen drama.   Monster of the Week improvises a full episode of a classic CW teen drama. Except these teens are constantly being pulled out of class to defeat whatever evil force…",
-   "url": "https://ucbcomedy.com/show/monster-of-the-week-912861/",
-   "source": "ucb",
-   "time_known": true,
-   "is_class_show": false,
-   "show_format": null,
-   "price": null
-  },
   {
    "title": "2 Square with John Lutz and Peter Grosz",
    "venue": "UCB NY - 14TH ST. Mainstage",
