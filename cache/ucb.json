@@ -1,31 +1,7 @@
 {
  "venue": "UCB",
- "fetched_at": "2026-12-21T10:53:39.314238+00:00",
+ "fetched_at": "2026-12-22T10:54:05.375055+00:00",
  "events": [
-  {
-   "title": "2 Square with John Lutz and Peter Grosz",
-   "venue": "UCB NY - 14TH ST. Mainstage",
-   "start_time": "2026-12-21T19:00:00",
-   "description": "John Lutz (30 Rock) and Peter Grosz (Veep) perform a 45 minute longform.   John Lutz and Peter Grosz take a single suggestion then spin that into a 45 minute longform show featuring the kaleidoscope of scenes, absurdist transitional elements and callbacks –…",
-   "url": "https://ucbcomedy.com/show/2-square-with-john-lutz-and-peter-grosz-874008/",
-   "source": "ucb",
-   "time_known": true,
-   "is_class_show": false,
-   "show_format": null,
-   "price": null
-  },
-  {
-   "title": "The Mr.Cardboard Christmas Spectacular!",
-   "venue": "UCB NY - 14TH ST. Mainstage",
-   "start_time": "2026-12-21T20:30:00",
-   "description": "A Second Annual Cardboard Night of Comedy, Christmas, and Cheer!   The cult-acclaimed Mr.Cardboard (Edinburgh Fringe, Stamptown, Netflix) invites you to meet his wildest, funniest, and warmest friends as they bring you their Second Annual Christmas Variety Special like you…",
-   "url": "https://ucbcomedy.com/show/the-mr-cardboard-christmas-spectacular-892279/",
-   "source": "ucb",
-   "time_known": true,
-   "is_class_show": false,
-   "show_format": null,
-   "price": null
-  },
   {
    "title": "The Improv Jam",
    "venue": "UCB NY - 14TH ST. Mainstage",
@@ -236,6 +212,18 @@
    "start_time": "2027-01-03T17:30:00",
    "description": "Ready for liftoff! UCB Launch Pad: Improv features six of NYC’s funniest indie improv teams bringing their own brand of comedy to the UCB Mainstage. Come see the next generation of improv talent do their thing!   Featuring: Sleeve &…",
    "url": "https://ucbcomedy.com/show/ucb-launch-pad-improv-ft-sleeve-blumpkin-ms-coach-901046/",
+   "source": "ucb",
+   "time_known": true,
+   "is_class_show": false,
+   "show_format": null,
+   "price": null
+  },
+  {
+   "title": "Harold Night: suckdog & The Mall & Club Gator & Hot FM",
+   "venue": "UCB NY - 14TH ST. Mainstage",
+   "start_time": "2027-01-05T19:00:00",
+   "description": "Your one-stop shop to see UCB’s house improv ensembles perform every Tuesday! Harold Night is UCB’s long-running weekly improv show featuring homegrown teams at the top of their game performing, you guessed it, The Harold.   Featuring: suckdog & The…",
+   "url": "https://ucbcomedy.com/show/harold-night-suckdog-the-mall-club-gator-hot-fm-901428/",
    "source": "ucb",
    "time_known": true,
    "is_class_show": false,
