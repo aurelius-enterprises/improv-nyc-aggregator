@@ -1,6 +1,6 @@
 {
  "venue": "UCB",
- "fetched_at": "2026-12-23T10:53:49.732003+00:00",
+ "fetched_at": "2026-12-24T10:50:49.713223+00:00",
  "events": [
   {
    "title": "Duchovny",
@@ -224,6 +224,54 @@
    "start_time": "2027-01-06T20:30:00",
    "description": "Two shows for the price of one! JOHN ROSS IS BLACK -- So Brave! So Black! So Comedy! A half hour sketch comedy tour de force that will either solve racism or set race relations back by at least two…",
    "url": "https://ucbcomedy.com/show/john-ross-is-black-my-life-in-charts-910752/",
+   "source": "ucb",
+   "time_known": true,
+   "is_class_show": false,
+   "show_format": null,
+   "price": null
+  },
+  {
+   "title": "Mandy & Paris Relive Their Breakup",
+   "venue": "UCB NY - 14TH ST. Mainstage",
+   "start_time": "2027-01-07T19:00:00",
+   "description": "Improv duos compete to perform the best and most accurate re-creation of a real couple's breakup. \"This made me gasp. Hall of fame show idea, well done.\" What's gayer than a 6 year lesbian relationship? Doing a show about the…",
+   "url": "https://ucbcomedy.com/show/mandy-paris-relive-their-breakup-929457/",
+   "source": "ucb",
+   "time_known": true,
+   "is_class_show": false,
+   "show_format": null,
+   "price": null
+  },
+  {
+   "title": "Top Shelf Stories",
+   "venue": "UCB NY - 14TH ST. Upstairs",
+   "start_time": "2027-01-07T19:30:00",
+   "description": "Serving the best stories from the best people in the best city in the world! Julia Whitehouse hosts the best of the best storytelling with all her funny friends and one lucky audience member. With 20+ years of performing in…",
+   "url": "https://ucbcomedy.com/show/top-shelf-stories-911780/",
+   "source": "ucb",
+   "time_known": true,
+   "is_class_show": false,
+   "show_format": null,
+   "price": null
+  },
+  {
+   "title": "Not In My Backyard!",
+   "venue": "UCB NY - 14TH ST. Mainstage",
+   "start_time": "2027-01-07T20:30:00",
+   "description": "Comedians, journalists, and politicians debate all the local issues causing drama in your neighborhood’s Facebook group. From bike lanes and outdoor dining to dog poop and rats, our panel of comedians and experts gets to the bottom of how this…",
+   "url": "https://ucbcomedy.com/show/not-in-my-backyard-923313/",
+   "source": "ucb",
+   "time_known": true,
+   "is_class_show": false,
+   "show_format": null,
+   "price": null
+  },
+  {
+   "title": "Cage Match: Flight Risk (1-0) vs TBD",
+   "venue": "UCB NY - 14TH ST. Mainstage",
+   "start_time": "2027-01-07T22:00:00",
+   "description": "Two Improv Teams Fight for the Future! The World’s Most Dangerous Improv Show! In the year 2121, the World Government has outlawed LONG-FORM IMPROV. The very thing that will be the weapon for their downfall. Led by Chuck Cuckley and…",
+   "url": "https://ucbcomedy.com/show/cage-match-flight-risk-1-0-vs-tbd-923189/",
    "source": "ucb",
    "time_known": true,
    "is_class_show": false,
