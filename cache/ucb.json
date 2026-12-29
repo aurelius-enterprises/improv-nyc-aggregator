@@ -1,31 +1,7 @@
 {
  "venue": "UCB",
- "fetched_at": "2026-12-28T10:50:41.576235+00:00",
+ "fetched_at": "2026-12-29T10:50:50.185195+00:00",
  "events": [
-  {
-   "title": "Gravid Water",
-   "venue": "UCB NY - 14TH ST. Mainstage",
-   "start_time": "2026-12-28T19:00:00",
-   "description": "Gravid Water is a theater/improv mash-up featuring the biggest names in comedy, theater, TV, and film.   Gravid Water is a theatrical-comedy experiment where actors are given real scenes from real plays that they prepare as they would for a…",
-   "url": "https://ucbcomedy.com/show/gravid-water-892405/",
-   "source": "ucb",
-   "time_known": true,
-   "is_class_show": false,
-   "show_format": null,
-   "price": null
-  },
-  {
-   "title": "Your New Favorite Movie",
-   "venue": "UCB NY - 14TH ST. Mainstage",
-   "start_time": "2026-12-28T20:30:00",
-   "description": "Your favorite improvisers from TV and Movies bandy together to create your new favorite movie, live on stage. Excluded from AMC A-List.   With a cast that includes performers from the Netflix, HBO, the BBC and more watch as the…",
-   "url": "https://ucbcomedy.com/show/your-new-favorite-movie-920484/",
-   "source": "ucb",
-   "time_known": true,
-   "is_class_show": false,
-   "show_format": null,
-   "price": null
-  },
   {
    "title": "The Diversity Jam",
    "venue": "UCB NY - 14TH ST. Mainstage",
@@ -296,6 +272,30 @@
    "start_time": "2027-01-11T19:00:00",
    "description": "Maude Night boasts brand new material by UCB’s house sketch teams every month. Come see top-notch sketch comedy featuring two teams of UCB’s finest writers and performers. —— Featuring: Pamela & First Wife —- Complete List of Maude Teams: Fridge…",
    "url": "https://ucbcomedy.com/show/best-of-maude-night-pamela-first-wife-874159/",
+   "source": "ucb",
+   "time_known": true,
+   "is_class_show": false,
+   "show_format": null,
+   "price": null
+  },
+  {
+   "title": "Harold Night: Rhubarb & The Mall & suckdog & Hot FM",
+   "venue": "UCB NY - 14TH ST. Mainstage",
+   "start_time": "2027-01-12T19:00:00",
+   "description": "Your one-stop shop to see UCB’s house improv ensembles perform every Tuesday! Harold Night is UCB’s long-running weekly improv show featuring homegrown teams at the top of their game performing, you guessed it, The Harold.   Featuring: Rhubarb & The…",
+   "url": "https://ucbcomedy.com/show/harold-night-rhubarb-the-mall-suckdog-hot-fm-901496/",
+   "source": "ucb",
+   "time_known": true,
+   "is_class_show": false,
+   "show_format": null,
+   "price": null
+  },
+  {
+   "title": "The Trial: An Improvised Court Experience",
+   "venue": "UCB NY - 14TH ST. Mainstage",
+   "start_time": "2027-01-12T21:30:00",
+   "description": "The Trial: An Improvised Court Experience Finally, an improv show that will make you want to go to jury duty! “The Trial” improvises a tense courtroom trial right before your eyes -- from dramatic opening statements to thrilling verdict.   The first…",
+   "url": "https://ucbcomedy.com/show/the-trial-an-improvised-court-experience-912655/",
    "source": "ucb",
    "time_known": true,
    "is_class_show": false,
