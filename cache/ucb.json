@@ -1,43 +1,7 @@
 {
  "venue": "UCB",
- "fetched_at": "2026-12-29T10:50:50.185195+00:00",
+ "fetched_at": "2026-12-30T10:54:49.810668+00:00",
  "events": [
-  {
-   "title": "The Diversity Jam",
-   "venue": "UCB NY - 14TH ST. Mainstage",
-   "start_time": "2026-12-29T17:30:00",
-   "description": "An improv jam for diverse performers in the community. Students of all levels are welcome and it is FREE! A free improv jam celebrating historically underrepresented individuals in our community. All levels of improv experience are welcome. You can come…",
-   "url": "https://ucbcomedy.com/show/the-diversity-jam-908480/",
-   "source": "ucb",
-   "time_known": true,
-   "is_class_show": false,
-   "show_format": "jam",
-   "price": null
-  },
-  {
-   "title": "Harold Night: Hot FM & Club Gator & Rhubarb & Your Girlfriend",
-   "venue": "UCB NY - 14TH ST. Mainstage",
-   "start_time": "2026-12-29T19:00:00",
-   "description": "Your one-stop shop to see UCB’s house improv ensembles perform every Tuesday! Harold Night is UCB’s long-running weekly improv show featuring homegrown teams at the top of their game performing, you guessed it, The Harold.   Featuring: Hot FM &…",
-   "url": "https://ucbcomedy.com/show/harold-night-hot-fm-club-gator-rhubarb-your-girlfriend-832220/",
-   "source": "ucb",
-   "time_known": true,
-   "is_class_show": false,
-   "show_format": null,
-   "price": null
-  },
-  {
-   "title": "Your Girlfriend: Home For The Holidays",
-   "venue": "UCB NY - 14TH ST. Mainstage",
-   "start_time": "2026-12-29T21:30:00",
-   "description": "UCB Harold Team, Your Girlfriend, is back for a special holiday show inspired by all your family's drama.   An hour of improv comedy based on your time home for the holidays! Tell us about the craziest/wildest/most traumatic moments you…",
-   "url": "https://ucbcomedy.com/show/your-girlfriend-home-for-the-holidays-920866/",
-   "source": "ucb",
-   "time_known": true,
-   "is_class_show": false,
-   "show_format": null,
-   "price": null
-  },
   {
    "title": "A Christmas, CAROL!",
    "venue": "UCB NY - 14TH ST. Mainstage",
