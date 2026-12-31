@@ -1,31 +1,7 @@
 {
  "venue": "UCB",
- "fetched_at": "2026-12-30T10:54:49.810668+00:00",
+ "fetched_at": "2026-12-31T10:53:09.219316+00:00",
  "events": [
-  {
-   "title": "A Christmas, CAROL!",
-   "venue": "UCB NY - 14TH ST. Mainstage",
-   "start_time": "2026-12-30T19:00:00",
-   "description": "Carol Scrooge is a closeted, cold-hearted boss bitch. Can four gay ghosts help her come out in time to save Christmas?   Remixing the redemption arc of the classic Dickens holiday tale, A Christmas, CAROL! Is a 60 minute scripted…",
-   "url": "https://ucbcomedy.com/show/a-christmas-carol-908520/",
-   "source": "ucb",
-   "time_known": true,
-   "is_class_show": false,
-   "show_format": null,
-   "price": null
-  },
-  {
-   "title": "ASSSSCAT 1865 (NY)",
-   "venue": "UCB NY - 14TH ST. Mainstage",
-   "start_time": "2026-12-30T20:30:00",
-   "description": "ASSSSCAT is UCB's signature improv show, playing to critical acclaim and sold-out audiences across the country. Asssscat 1865 brings an all-Black ensemble to one of the longest-running improv shows in the world What is ASSSSCAT? It starts with a group of…",
-   "url": "https://ucbcomedy.com/show/asssscat-1865-ny-899450/",
-   "source": "ucb",
-   "time_known": true,
-   "is_class_show": false,
-   "show_format": null,
-   "price": null
-  },
   {
    "title": "The Prophecy",
    "venue": "UCB NY - 14TH ST. Mainstage",
@@ -260,6 +236,30 @@
    "start_time": "2027-01-12T21:30:00",
    "description": "The Trial: An Improvised Court Experience Finally, an improv show that will make you want to go to jury duty! “The Trial” improvises a tense courtroom trial right before your eyes -- from dramatic opening statements to thrilling verdict.   The first…",
    "url": "https://ucbcomedy.com/show/the-trial-an-improvised-court-experience-912655/",
+   "source": "ucb",
+   "time_known": true,
+   "is_class_show": false,
+   "show_format": null,
+   "price": null
+  },
+  {
+   "title": "CONNOR RATLIFF presents THE ACTING CLASS",
+   "venue": "UCB NY - 14TH ST. Mainstage",
+   "start_time": "2027-01-14T20:30:00",
+   "description": "The critically-acclaimed, fully-improvised show that PRETENDS to be a real acting class, from the creator of the award-winning Dead Eyes podcast. Professional actor (Grand Theft Auto VI, Widow's Bay, Bob's Burgers, forthcoming feature films from Mike Birbiglia and Weezer) and…",
+   "url": "https://ucbcomedy.com/show/connor-ratliff-presents-the-acting-class-923635/",
+   "source": "ucb",
+   "time_known": true,
+   "is_class_show": false,
+   "show_format": null,
+   "price": null
+  },
+  {
+   "title": "Cage Match: TBD vs TBD",
+   "venue": "UCB NY - 14TH ST. Mainstage",
+   "start_time": "2027-01-14T22:00:00",
+   "description": "Two Improv Teams Fight for the Future! The World’s Most Dangerous Improv Show! In the year 2121, the World Government has outlawed LONG-FORM IMPROV. The very thing that will be the weapon for their downfall. Led by Chuck Cuckley and…",
+   "url": "https://ucbcomedy.com/show/cage-match-tbd-vs-tbd-923267/",
    "source": "ucb",
    "time_known": true,
    "is_class_show": false,
