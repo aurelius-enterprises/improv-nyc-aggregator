@@ -1,6 +1,6 @@
 {
  "venue": "UCB",
- "fetched_at": "2026-12-31T10:53:09.219316+00:00",
+ "fetched_at": "2027-01-01T10:53:49.698960+00:00",
  "events": [
   {
    "title": "The Prophecy",
@@ -48,6 +48,18 @@
    "time_known": true,
    "is_class_show": false,
    "show_format": null,
+   "price": null
+  },
+  {
+   "title": "The Lady Jam",
+   "venue": "UCB NY - 14TH ST. Mainstage",
+   "start_time": "2027-01-05T17:30:00",
+   "description": "A jam-meets-dance-party for women and non-binary improvisors of all levels <3 Lady Jam is a longstanding UCB tradition — a free, inclusive, and welcoming improv jam for UCB students, performers, and fans who identify as women or non-binary! All you…",
+   "url": "https://ucbcomedy.com/show/the-lady-jam-937305/",
+   "source": "ucb",
+   "time_known": true,
+   "is_class_show": false,
+   "show_format": "jam",
    "price": null
   },
   {
@@ -195,6 +207,18 @@
    "price": null
   },
   {
+   "title": "Sketch Cage Match",
+   "venue": "UCB NY - 14TH ST. Mainstage",
+   "start_time": "2027-01-10T19:00:00",
+   "description": "America’s Next Top #1 Best Sketch Comedy Idol Superstar Two of New York City’s best sketch comedy teams compete to be crowned America’s Next Best #1 Sketch Comedy Idol Superstar! YOU are the judges, voting to choose which team returns…",
+   "url": "https://ucbcomedy.com/show/sketch-cage-match-937212/",
+   "source": "ucb",
+   "time_known": true,
+   "is_class_show": false,
+   "show_format": null,
+   "price": null
+  },
+  {
    "title": "Gianmarco Soresi’s The Silver Lining",
    "venue": "UCB NY - 14TH ST. Mainstage",
    "start_time": "2027-01-10T20:30:00",
@@ -243,6 +267,18 @@
    "price": null
   },
   {
+   "title": "Roo Man: ADAM PALLY & ANTHONY ATAMANUIK",
+   "venue": "UCB NY - 14TH ST. Mainstage",
+   "start_time": "2027-01-14T19:00:00",
+   "description": "Two of the last surviving members in New York City of legendary ucb improv team Death by Roo Roo and producers of Comedy Centrals President show shake the cobwebs off and out with a set of long form improvised entertainment.…",
+   "url": "https://ucbcomedy.com/show/roo-man-adam-pally-anthony-atamanuik-937294/",
+   "source": "ucb",
+   "time_known": true,
+   "is_class_show": false,
+   "show_format": null,
+   "price": null
+  },
+  {
    "title": "CONNOR RATLIFF presents THE ACTING CLASS",
    "venue": "UCB NY - 14TH ST. Mainstage",
    "start_time": "2027-01-14T20:30:00",
@@ -260,6 +296,30 @@
    "start_time": "2027-01-14T22:00:00",
    "description": "Two Improv Teams Fight for the Future! The World’s Most Dangerous Improv Show! In the year 2121, the World Government has outlawed LONG-FORM IMPROV. The very thing that will be the weapon for their downfall. Led by Chuck Cuckley and…",
    "url": "https://ucbcomedy.com/show/cage-match-tbd-vs-tbd-923267/",
+   "source": "ucb",
+   "time_known": true,
+   "is_class_show": false,
+   "show_format": null,
+   "price": null
+  },
+  {
+   "title": "The Stepfathers",
+   "venue": "UCB NY - 14TH ST. Mainstage",
+   "start_time": "2027-01-15T19:00:00",
+   "description": "Watch your favorite improvisers, Shannon O’Neill, Connor Ratliff, Alexandra Dickson, Sebastian Conelli, Zach Cherry, and Shane Nielsen make all the sad things funny.   The legendary improv group The Stepfathers has survived 2 decades performing in NYC. Born in the…",
+   "url": "https://ucbcomedy.com/show/the-stepfathers-910821/",
+   "source": "ucb",
+   "time_known": true,
+   "is_class_show": false,
+   "show_format": null,
+   "price": null
+  },
+  {
+   "title": "ASSSSCAT NY",
+   "venue": "UCB NY - 14TH ST. Mainstage",
+   "start_time": "2027-01-15T21:00:00",
+   "description": "ASSSSCAT is UCB’s signature improv show that has played to critical acclaim and sold out audiences across the country. What is ASSSSCAT?   It starts with a group of improv comedians from film & TV taking the stage with a special…",
+   "url": "https://ucbcomedy.com/show/asssscat-ny-852327/",
    "source": "ucb",
    "time_known": true,
    "is_class_show": false,
